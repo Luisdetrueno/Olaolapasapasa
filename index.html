@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UTIEL NEXUS GAMING | Tu Santuario Gamer en Utiel</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Tipografía futurista/gamer + lectura limpia -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome para iconografía -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Orbitron', 'sans-serif'],
+                        tech: ['Rajdhani', 'sans-serif'],
+                    },
+                    colors: {
+                        nexusBg: '#06070d',
+                        nexusCard: '#0d101d',
+                        nexusSurface: '#13172a',
+                        neonCyan: '#00f3ff',
+                        neonPink: '#ff007f',
+                        neonPurple: '#9d4edd',
+                        neonGreen: '#00ff88',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+                        'grid-move': 'gridMove 20s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '0.6', transform: 'scale(1)' },
+                            '50%': { opacity: '1', transform: 'scale(1.03)' },
+                        },
+                        gridMove: {
+                            '0%': { backgroundPosition: '0 0' },
+                            '100%': { backgroundPosition: '0 60px' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos base y scrollbar personalizada */
+        body {
+            background-color: #06070d;
+            color: #f1f5f9;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #06070d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #00f3ff, #ff007f);
+            border-radius: 4px;
+        }
+
+        /* Rejilla Cyberpunk sutil en el fondo */
+        .cyber-grid {
+            background-image: 
+                linear-gradient(to right, rgba(0, 243, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 0, 127, 0.06) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        /* Efectos de texto y cajas neón */
+        .text-glow-cyan {
+            text-shadow: 0 0 12px rgba(0, 243, 255, 0.65), 0 0 28px rgba(0, 243, 255, 0.3);
+        }
+        .text-glow-pink {
+            text-shadow: 0 0 12px rgba(255, 0, 127, 0.65), 0 0 28px rgba(255, 0, 127, 0.3);
+        }
+        .box-glow-cyan {
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.18), inset 0 0 12px rgba(0, 243, 255, 0.08);
+        }
+        .box-glow-pink {
+            box-shadow: 0 0 20px rgba(255, 0, 127, 0.2), inset 0 0 12px rgba(255, 0, 127, 0.08);
+        }
+
+        /* Tarjeta de juego con borde luminoso al pasar el ratón */
+        .game-card {
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease;
+        }
+        .game-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 243, 255, 0.65);
+            box-shadow: 0 14px 32px -8px rgba(0, 243, 255, 0.25), 0 0 15px rgba(255, 0, 127, 0.15);
+        }
+
+        /* Animación de entrada para elementos */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.5s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-neonPink selection:text-white">
+
+    <!-- Canvas de partículas neón ambientales -->
+    <canvas id="neon-particles" class="fixed inset-0 pointer-events-none z-0 opacity-60"></canvas>
+
+    <!-- 1. BARRA DE NAVEGACIÓN FIJA (STICKY) -->
+    <nav class="sticky top-0 z-40 bg-nexusBg/85 backdrop-blur-xl border-b border-neonCyan/20 shadow-[0_4px_30px_rgba(0,0,0,0.6)]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo Original de la Tienda -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="relative w-11 h-11 rounded-xl bg-gradient-to-br from-neonCyan via-neonPurple to-neonPink p-[2px] shadow-[0_0_15px_rgba(0,243,255,0.4)] group-hover:shadow-[0_0_25px_rgba(255,0,127,0.6)] transition-all">
+                        <div class="w-full h-full bg-nexusBg rounded-[10px] flex items-center justify-center">
+                            <i class="fas fa-gamepad text-xl text-neonCyan group-hover:text-neonPink transition-colors"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="font-display font-black text-lg sm:text-xl tracking-wider text-white block leading-none">
+                            UTIEL <span class="text-neonCyan text-glow-cyan">NEXUS</span>
+                        </span>
+                        <span class="font-tech text-xs tracking-[0.25em] text-neonPink uppercase font-bold">Gaming Store • 46300</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces de Navegación Desktop -->
+                <div class="hidden md:flex items-center gap-7 font-tech text-base font-bold tracking-wider uppercase">
+                    <a href="#catalogo" class="text-slate-300 hover:text-neonCyan transition-colors py-2">Catálogo</a>
+                    <a href="#zona-gamer" class="text-slate-300 hover:text-neonPink transition-colors py-2">Torneos & LAN</a>
+                    <a href="#plan-renove" class="text-slate-300 hover:text-neonGreen transition-colors py-2">Plan Renove</a>
+                    <a href="#ubicacion" class="text-slate-300 hover:text-neonCyan transition-colors py-2">Tienda en Utiel</a>
+                </div>
+
+                <!-- Acciones Derecha: Carrito y Menú Móvil -->
+                <div class="flex items-center gap-3">
+                    <button id="open-cart-btn" aria-label="Abrir carrito de compra" class="relative flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-nexusSurface border border-neonCyan/40 hover:border-neonCyan text-white font-tech font-bold tracking-wider uppercase transition-all box-glow-cyan hover:scale-105">
+                        <i class="fas fa-shopping-bag text-neonCyan"></i>
+                        <span class="hidden sm:inline">Cesta</span>
+                        <span id="cart-badge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-neonPink text-white text-xs font-sans font-bold shadow-[0_0_10px_#ff007f]">
+                            0
+                        </span>
+                    </button>
+
+                    <button id="mobile-menu-btn" aria-label="Menú móvil" class="md:hidden p-2.5 rounded-xl bg-nexusSurface border border-slate-700 text-slate-200 hover:text-neonCyan">
+                        <i class="fas fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-nexusCard border-b border-neonCyan/20 px-4 pt-2 pb-5 space-y-2 font-tech text-lg uppercase">
+            <a href="#catalogo" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-nexusSurface hover:text-neonCyan">🎮 Catálogo de Juegos</a>
+            <a href="#zona-gamer" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-nexusSurface hover:text-neonPink">🏆 Torneos Presenciales Utiel</a>
+            <a href="#plan-renove" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-nexusSurface hover:text-neonGreen">♻️ Calculadora Plan Renove</a>
+            <a href="#ubicacion" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-nexusSurface hover:text-neonCyan">📍 Dónde Estamos (Utiel)</a>
+        </div>
+    </nav>
+
+    <!-- 2. SECCIÓN HERO IMPACTANTE -->
+    <header id="inicio" class="relative min-h-[88vh] flex items-center cyber-grid animate-grid-move overflow-hidden border-b border-neonCyan/15">
+        <!-- Resplandores ambientales de fondo -->
+        <div class="absolute top-10 left-1/4 w-96 h-96 bg-neonCyan/15 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-10 right-1/4 w-96 h-96 bg-neonPink/15 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Columna Izquierda: Mensaje Principal -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-nexusSurface/90 border border-neonPink/40 text-neonPink font-tech font-bold text-sm tracking-widest uppercase mb-6 shadow-[0_0_15px_rgba(255,0,127,0.2)]">
+                        <span class="w-2 h-2 rounded-full bg-neonGreen animate-ping"></span>
+                        <span>Abierto hoy en Puerta del Sol • Utiel</span>
+                    </div>
+
+                    <h1 class="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white leading-[1.1] mb-6">
+                        TU SANTUARIO <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonCyan via-white to-neonPink text-glow-cyan">
+                            GAMER EN UTIEL
+                        </span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg lg:text-xl max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+                        Olvídate de esperar días por un paquete. En <strong class="text-white">Utiel Nexus Gaming</strong> tienes los últimos lanzamientos de <span class="text-neonCyan font-semibold">PS5, Switch y PC</span>, joyas retro, reparación express y nuestra arena de torneos locales en el corazón de la comarca.
+                    </p>
+
+                    <!-- Botones de Acción -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-12">
+                        <a href="#catalogo" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-neonCyan to-blue-500 text-nexusBg font-display font-bold text-sm tracking-wider uppercase shadow-[0_0_25px_rgba(0,243,255,0.45)] hover:shadow-[0_0_35px_rgba(0,243,255,0.75)] transition-all hover:-translate-y-1 text-center">
+                            <i class="fas fa-bolt mr-2"></i>Explorar Catálogo
+                        </a>
+                        <a href="#ubicacion" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-nexusSurface/90 hover:bg-nexusCard text-white border border-neonPink/50 hover:border-neonPink font-display font-bold text-sm tracking-wider uppercase shadow-[0_0_20px_rgba(255,0,127,0.2)] transition-all hover:-translate-y-1 text-center">
+                            <i class="fas fa-map-marker-alt text-neonPink mr-2"></i>Visítanos en Utiel
+                        </a>
+                    </div>
+
+                    <!-- Estadísticas Rápidas -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800/80">
+                        <div>
+                            <p class="font-display font-bold text-2xl sm:text-3xl text-neonCyan">+450</p>
+                            <p class="text-xs sm:text-sm text-slate-400">Juegos en Stock Real</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-2xl sm:text-3xl text-neonPink">30 min</p>
+                            <p class="text-xs sm:text-sm text-slate-400">Recogida Express Utiel</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-2xl sm:text-3xl text-neonGreen">12 PCs</p>
+                            <p class="text-xs sm:text-sm text-slate-400">Zona LAN & Torneos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Tarjeta Visual Destacada / Oferta del Día en Utiel -->
+                <div class="lg:col-span-5">
+                    <div class="relative bg-gradient-to-b from-nexusSurface to-nexusCard border border-neonCyan/40 rounded-3xl p-6 sm:p-8 box-glow-cyan animate-float">
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="px-3 py-1 rounded-full bg-neonPink/20 border border-neonPink text-neonPink font-tech font-bold text-xs uppercase tracking-widest">
+                                🔥 Destacado de la Semana
+                            </span>
+                            <span class="font-tech text-sm text-neonCyan font-bold">STOCK EN TIENDA</span>
+                        </div>
+
+                        <!-- Arte SVG Estilizado de Mando Neón -->
+                        <div class="relative h-48 rounded-2xl bg-gradient-to-tr from-[#090d1f] via-[#171236] to-[#290d2e] border border-white/10 flex items-center justify-center mb-6 overflow-hidden">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,243,255,0.22),transparent_70%)]"></div>
+                            <svg class="w-40 h-40 drop-shadow-[0_0_18px_rgba(0,243,255,0.65)]" viewBox="0 0 200 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M45 35H155C172 35 185 50 188 70L193 102C195 115 184 126 171 124C162 123 154 117 149 109L138 92H62L51 109C46 117 38 123 29 124C16 126 5 115 7 102L12 70C15 50 28 35 45 35Z" fill="#0d101d" stroke="#00f3ff" stroke-width="3.5"/>
+                                <circle cx="62" cy="66" r="14" stroke="#ff007f" stroke-width="3"/>
+                                <path d="M62 58V74M54 66H70" stroke="#00f3ff" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="142" cy="58" r="4.5" fill="#00f3ff"/>
+                                <circle cx="154" cy="68" r="4.5" fill="#ff007f"/>
+                                <circle cx="130" cy="68" r="4.5" fill="#00ff88"/>
+                                <circle cx="142" cy="78" r="4.5" fill="#9d4edd"/>
+                                <rect x="86" y="54" width="28" height="10" rx="5" fill="#1e293b" stroke="#00f3ff" stroke-width="2"/>
+                            </svg>
+                        </div>
+
+                        <h2 class="font-display font-bold text-2xl text-white mb-2">Pack Lanzamiento + 2h Zona LAN</h2>
+                        <p class="text-sm text-slate-300 mb-5 leading-relaxed">
+                            Llévate cualquier novedad de PS5 o Switch en nuestra tienda de Utiel y consigue <strong class="text-neonCyan">2 horas gratis</strong> en nuestros puestos RTX 4080.
+                        </p>
+
+                        <div class="flex items-center justify-between pt-4 border-t border-slate-800">
+                            <div>
+                                <span class="text-xs text-slate-400 block">Exclusivo socios Utiel</span>
+                                <span class="font-display font-bold text-xl text-neonGreen">GRATIS CON TU COMPRA</span>
+                            </div>
+                            <a href="#catalogo" class="px-4 py-2.5 rounded-xl bg-neonPink hover:bg-pink-600 text-white font-tech font-bold uppercase tracking-wider text-sm shadow-[0_0_15px_rgba(255,0,127,0.4)] transition-all">
+                                Ver Juegos
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. CATÁLOGO DE VIDEOJUEGOS INTERACTIVO -->
+    <section id="catalogo" class="relative z-10 py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Cabecera de Sección -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+                <span class="font-tech font-bold text-neonCyan tracking-widest uppercase text-sm">Stock Actualizado en Tiempo Real • Utiel</span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-white mt-1">
+                    CATÁLOGO <span class="text-neonPink text-glow-pink">GAMER</span>
+                </h2>
+            </div>
+
+            <!-- Buscador Instantáneo -->
+            <div class="relative w-full md:w-80">
+                <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-neonCyan"></i>
+                <input 
+                    type="text" 
+                    id="search-input" 
+                    placeholder="Buscar título, género..." 
+                    class="w-full pl-11 pr-4 py-3 rounded-xl bg-nexusCard border border-slate-700 focus:border-neonCyan focus:outline-none text-white placeholder-slate-400 text-sm transition-all box-glow-cyan"
+                >
+            </div>
+        </div>
+
+        <!-- Barra de Filtros por Plataforma y Etiqueta -->
+        <div class="flex flex-wrap items-center justify-between gap-4 bg-nexusCard/90 border border-slate-800 p-4 rounded-2xl mb-10">
+            <div id="platform-filters" class="flex flex-wrap items-center gap-2">
+                <button data-platform="ALL" class="filter-btn active px-4 py-2 rounded-xl font-tech font-bold uppercase text-sm tracking-wider bg-neonCyan text-nexusBg shadow-[0_0_15px_rgba(0,243,255,0.4)] transition-all">
+                    Todos
+                </button>
+                <button data-platform="PS5" class="filter-btn px-4 py-2 rounded-xl font-tech font-bold uppercase text-sm tracking-wider bg-nexusSurface text-slate-300 hover:text-white border border-slate-700 transition-all">
+                    <i class="fab fa-playstation mr-1.5"></i>PS5
+                </button>
+                <button data-platform="Switch" class="filter-btn px-4 py-2 rounded-xl font-tech font-bold uppercase text-sm tracking-wider bg-nexusSurface text-slate-300 hover:text-white border border-slate-700 transition-all">
+                    <i class="fas fa-gamepad mr-1.5"></i>Nintendo Switch
+                </button>
+                <button data-platform="PC" class="filter-btn px-4 py-2 rounded-xl font-tech font-bold uppercase text-sm tracking-wider bg-nexusSurface text-slate-300 hover:text-white border border-slate-700 transition-all">
+                    <i class="fab fa-steam mr-1.5"></i>PC / Steam
+                </button>
+                <button data-platform="Retro" class="filter-btn px-4 py-2 rounded-xl font-tech font-bold uppercase text-sm tracking-wider bg-nexusSurface text-slate-300 hover:text-white border border-slate-700 transition-all">
+                    <i class="fas fa-ghost mr-1.5"></i>Retro Utiel
+                </button>
+            </div>
+
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+                <label for="sort-select" class="text-xs font-tech uppercase tracking-wider text-slate-400">Ordenar:</label>
+                <select id="sort-select" class="flex-1 sm:flex-none bg-nexusSurface border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:border-neonPink focus:outline-none">
+                    <option value="featured">Destacados en Utiel</option>
+                    <option value="price-asc">Precio: Menor a Mayor</option>
+                    <option value="price-desc">Precio: Mayor a Menor</option>
+                    <option value="rating">Mejor Valorados</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Grid de Videojuegos -->
+        <div id="games-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Se renderiza dinámicamente con JS -->
+        </div>
+
+        <!-- Mensaje si no hay resultados -->
+        <div id="no-results" class="hidden text-center py-16 bg-nexusCard/60 border border-slate-800 rounded-2xl">
+            <i class="fas fa-satellite-dish text-4xl text-neonPink mb-3"></i>
+            <h3 class="font-display text-xl text-white mb-1">No hemos encontrado ese título</h3>
+            <p class="text-slate-400 text-sm mb-4">Prueba con otra plataforma o pídenoslo por encargo en tienda (lo traemos en 24h a Utiel).</p>
+            <button id="reset-filters-btn" class="px-5 py-2.5 rounded-xl bg-neonCyan text-nexusBg font-tech font-bold uppercase text-sm">
+                Ver todo el catálogo
+            </button>
+        </div>
+    </section>
+
+    <!-- 4. ZONA GAMER & TORNEOS PRESENCIALES EN UTIEL -->
+    <section id="zona-gamer" class="relative z-10 py-20 bg-gradient-to-b from-nexusBg via-nexusCard/70 to-nexusBg border-y border-neonPink/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="font-tech font-bold text-neonPink tracking-widest uppercase text-sm">Comunidad Local • Comarca Requena-Utiel</span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-white mt-1 mb-4">
+                    ARENA ESPORTS & <span class="text-neonCyan text-glow-cyan">TORNEOS</span>
+                </h2>
+                <p class="text-slate-300 text-base">
+                    No somos solo una tienda: somos el punto de encuentro gamer de Utiel. Participa en nuestros torneos presenciales cada fin de semana y gana vales de tienda.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Torneo 1 -->
+                <div class="bg-nexusCard border border-neonCyan/30 rounded-2xl p-6 box-glow-cyan flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-neonCyan/15 text-neonCyan font-tech font-bold text-xs uppercase">Viernes • 18:30h</span>
+                            <span class="text-xs font-bold text-neonGreen"><i class="fas fa-users mr-1"></i>6 plazas libres</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">Copa Utiel: EA Sports FC 26</h3>
+                        <p class="text-sm text-slate-400 mb-4 leading-relaxed">
+                            Torneo presencial en pantalla gigante 4K en nuestra sala de Utiel. Formato eliminatoria directa 1vs1.
+                        </p>
+                        <div class="bg-nexusSurface rounded-xl p-3 mb-5 border border-slate-800 text-xs space-y-1">
+                            <p class="text-slate-300"><strong class="text-neonCyan">Premio 1º:</strong> Vale 40€ + Juego a elegir</p>
+                            <p class="text-slate-300"><strong class="text-neonPink">Inscripción:</strong> 5€ (incluye bebida energética)</p>
+                        </div>
+                    </div>
+                    <button onclick="openTournamentModal('Copa Utiel: EA Sports FC 26')" class="w-full py-3 rounded-xl bg-neonCyan/10 hover:bg-neonCyan text-neonCyan hover:text-nexusBg border border-neonCyan font-tech font-bold uppercase tracking-wider transition-all">
+                        Reservar Plaza en Tienda
+                    </button>
+                </div>
+
+                <!-- Torneo 2 -->
+                <div class="bg-nexusCard border border-neonPink/40 rounded-2xl p-6 box-glow-pink flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-neonPink/15 text-neonPink font-tech font-bold text-xs uppercase">Sábado • 17:30h</span>
+                            <span class="text-xs font-bold text-neonGreen"><i class="fas fa-users mr-1"></i>4 plazas libres</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">Grand Prix Mario Kart 8 Deluxe</h3>
+                        <p class="text-sm text-slate-400 mb-4 leading-relaxed">
+                            ¡Derrapes a 200cc en Nintendo Switch! Ideal para venir con amigos o en familia en pleno centro de Utiel.
+                        </p>
+                        <div class="bg-nexusSurface rounded-xl p-3 mb-5 border border-slate-800 text-xs space-y-1">
+                            <p class="text-slate-300"><strong class="text-neonPink">Premio 1º:</strong> Mando Pro Switch + Trofeo Nexus</p>
+                            <p class="text-slate-300"><strong class="text-neonCyan">Inscripción:</strong> 4€ por piloto</p>
+                        </div>
+                    </div>
+                    <button onclick="openTournamentModal('Grand Prix Mario Kart 8 Deluxe')" class="w-full py-3 rounded-xl bg-neonPink hover:bg-pink-600 text-white font-tech font-bold uppercase tracking-wider shadow-[0_0_15px_rgba(255,0,127,0.4)] transition-all">
+                        Reservar Plaza en Tienda
+                    </button>
+                </div>
+
+                <!-- Torneo 3 -->
+                <div class="bg-nexusCard border border-neonPurple/40 rounded-2xl p-6 shadow-[0_0_20px_rgba(157,78,221,0.18)] flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-neonPurple/20 text-purple-300 font-tech font-bold text-xs uppercase">Domingo • 11:00h</span>
+                            <span class="text-xs font-bold text-neonCyan"><i class="fas fa-desktop mr-1"></i>Zona PC LAN</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">Torneo Relámpago Valorant / LoL</h3>
+                        <p class="text-sm text-slate-400 mb-4 leading-relaxed">
+                            Equipos de 3v3 o 5v5 en nuestros ordenadores gaming con periféricos profesionales y fibra simétrica.
+                        </p>
+                        <div class="bg-nexusSurface rounded-xl p-3 mb-5 border border-slate-800 text-xs space-y-1">
+                            <p class="text-slate-300"><strong class="text-purple-300">Premio 1º:</strong> 10 Horas LAN + Tarjetas Riot/Steam</p>
+                            <p class="text-slate-300"><strong class="text-neonGreen">Inscripción:</strong> Gratis para socios Nexus</p>
+                        </div>
+                    </div>
+                    <button onclick="openTournamentModal('Torneo Relámpago Valorant / LoL')" class="w-full py-3 rounded-xl bg-neonPurple/20 hover:bg-neonPurple text-purple-200 hover:text-white border border-neonPurple font-tech font-bold uppercase tracking-wider transition-all">
+                        Reservar Plaza en Tienda
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. CALCULADORA INTERACTIVA "PLAN RENOVE UTIEL" -->
+    <section id="plan-renove" class="relative z-10 py-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-gradient-to-br from-nexusCard via-nexusSurface to-nexusCard border border-neonGreen/40 rounded-3xl p-6 sm:p-10 shadow-[0_0_30px_rgba(0,255,136,0.12)]">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-6">
+                    <span class="inline-block px-3 py-1 rounded-full bg-neonGreen/15 text-neonGreen font-tech font-bold text-xs uppercase tracking-widest mb-3">
+                        ♻️ Economía Circular Gamer
+                    </span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mb-3">
+                        PLAN RENOVE <span class="text-neonGreen">UTIEL</span>
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
+                        ¿Ya te has pasado ese juego? Tráelo a nuestra tienda física en Utiel y calcula al instante cuánto descuento te damos para tu próxima compra. Sin esperas ni envíos.
+                    </p>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-300">
+                        <li><i class="fas fa-check-circle text-neonGreen mr-2"></i>Tasación transparente en el momento.</li>
+                        <li><i class="fas fa-check-circle text-neonGreen mr-2"></i>+15% extra si lo canjeas por saldo en tienda Nexus.</li>
+                        <li><i class="fas fa-check-circle text-neonGreen mr-2"></i>También compramos consolas y mandos antiguos.</li>
+                    </ul>
+                </div>
+
+                <!-- Calculadora -->
+                <div class="lg:col-span-6 bg-nexusBg/90 border border-slate-800 rounded-2xl p-6 space-y-4">
+                    <div>
+                        <label class="block font-tech uppercase text-xs tracking-wider text-slate-400 mb-1.5">1. Tipo de lanzamiento</label>
+                        <select id="renove-type" class="w-full bg-nexusSurface border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:border-neonGreen focus:outline-none">
+                            <option value="35">Novedad reciente (menos de 3 meses)</option>
+                            <option value="22">Juego estándar (PS5 / Switch / Series X)</option>
+                            <option value="12">Clásico o título con más de 2 años</option>
+                            <option value="28">Juego Retro de colección con caja</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block font-tech uppercase text-xs tracking-wider text-slate-400 mb-1.5">2. Estado de la caja y disco/cartucho</label>
+                        <select id="renove-condition" class="w-full bg-nexusSurface border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:border-neonGreen focus:outline-none">
+                            <option value="1.15">Impecable (Como nuevo + manual/insertos)</option>
+                            <option value="1.0">Buen estado (Caja original sin daños)</option>
+                            <option value="0.75">Sin caja original / marcas leves de uso</option>
+                        </select>
+                    </div>
+
+                    <div class="pt-3 border-t border-slate-800 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 block">Valor estimado en tienda Utiel:</span>
+                            <span id="renove-result" class="font-display font-black text-3xl text-neonGreen">40,25 €</span>
+                        </div>
+                        <button onclick="showToast('¡Tasación guardada! Enséñala en mostrador en Utiel.')" class="px-4 py-2.5 rounded-xl bg-neonGreen text-nexusBg font-tech font-bold uppercase text-sm hover:brightness-110 transition-all">
+                            Guardar Vale
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. UBICACIÓN Y HORARIOS EN UTIEL -->
+    <section id="ubicacion" class="relative z-10 py-20 bg-nexusCard/50 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Información de Contacto y Horarios -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div>
+                        <span class="font-tech font-bold text-neonCyan tracking-widest uppercase text-sm">Comercio Local • Valencia</span>
+                        <h2 class="font-display font-bold text-3xl sm:text-5xl text-white mt-1">
+                            ENCUÉNTRANOS EN <span class="text-neonPink">UTIEL</span>
+                        </h2>
+                    </div>
+
+                    <p class="text-slate-300 text-base leading-relaxed">
+                        Estamos situados a dos minutos a pie de la Plaza Puerta del Sol y la Alameda, con fácil aparcamiento para que vengas a probar las últimas novedades o recoger tu reserva sin esperas.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-nexusCard border border-slate-800 p-4 rounded-2xl">
+                            <div class="flex items-center gap-3 text-neonCyan font-display font-bold text-sm mb-2">
+                                <i class="fas fa-map-pin text-lg"></i>
+                                <span>DIRECCIÓN</span>
+                            </div>
+                            <p class="text-sm text-slate-300">Calle Real, 24 (junto a Puerta del Sol)<br><strong class="text-white">46300 Utiel, Valencia</strong></p>
+                        </div>
+
+                        <div class="bg-nexusCard border border-slate-800 p-4 rounded-2xl">
+                            <div class="flex items-center gap-3 text-neonPink font-display font-bold text-sm mb-2">
+                                <i class="fas fa-clock text-lg"></i>
+                                <span>HORARIO COMERCIAL</span>
+                            </div>
+                            <p class="text-sm text-slate-300">
+                                <strong class="text-white">Lun – Sáb:</strong><br>
+                                10:00 – 14:00 | 17:00 – 20:30
+                            </p>
+                        </div>
+
+                        <div class="bg-nexusCard border border-slate-800 p-4 rounded-2xl">
+                            <div class="flex items-center gap-3 text-neonGreen font-display font-bold text-sm mb-2">
+                                <i class="fab fa-whatsapp text-lg"></i>
+                                <span>RESERVA EXPRESS</span>
+                            </div>
+                            <p class="text-sm text-slate-300">Tel / WhatsApp:<br><strong class="text-white">+34 962 17 00 42</strong></p>
+                        </div>
+
+                        <div class="bg-nexusCard border border-slate-800 p-4 rounded-2xl">
+                            <div class="flex items-center gap-3 text-purple-400 font-display font-bold text-sm mb-2">
+                                <i class="fas fa-truck-fast text-lg"></i>
+                                <span>REPARTO COMARCAL</span>
+                            </div>
+                            <p class="text-sm text-slate-300">Entrega en el día en <strong class="text-white">Utiel, Requena, Caudete y Camporrobles</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mapa Radar Estilizado de Utiel -->
+                <div class="lg:col-span-6">
+                    <div class="relative bg-nexusBg border-2 border-neonCyan/40 rounded-3xl p-6 box-glow-cyan overflow-hidden">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                            <span class="font-tech font-bold text-xs uppercase tracking-widest text-neonCyan">
+                                <i class="fas fa-crosshairs mr-1.5 animate-spin"></i>Radar Local • 39.5667° N, 1.2056° W
+                            </span>
+                            <span class="text-xs text-slate-400">Utiel Centro</span>
+                        </div>
+
+                        <!-- Mapa Esquemático SVG Neón de Utiel -->
+                        <div class="relative h-72 rounded-2xl bg-[#080b18] border border-slate-800 overflow-hidden flex items-center justify-center">
+                            <svg class="w-full h-full" viewBox="0 0 500 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Cuadrícula radar -->
+                                <circle cx="250" cy="150" r="120" stroke="#00f3ff" stroke-opacity="0.12" stroke-dasharray="4 4"/>
+                                <circle cx="250" cy="150" r="75" stroke="#ff007f" stroke-opacity="0.18"/>
+                                <!-- Calles principales de Utiel esquematizadas -->
+                                <path d="M20 220 L180 160 L330 130 L480 80" stroke="#1e293b" stroke-width="14" stroke-linecap="round"/>
+                                <path d="M20 220 L180 160 L330 130 L480 80" stroke="#00f3ff" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="8 6"/>
+                                <path d="M160 20 L235 145 L290 280" stroke="#1e293b" stroke-width="12" stroke-linecap="round"/>
+                                <path d="M160 20 L235 145 L290 280" stroke="#ff007f" stroke-opacity="0.3" stroke-width="2"/>
+                                
+                                <!-- Etiquetas de referencia locales -->
+                                <text x="65" y="185" fill="#64748b" font-family="Rajdhani" font-size="12" font-weight="bold">ALAMEDA DE UTIEL</text>
+                                <text x="315" y="112" fill="#64748b" font-family="Rajdhani" font-size="12" font-weight="bold">PUERTA DEL SOL</text>
+                                <text x="275" y="255" fill="#64748b" font-family="Rajdhani" font-size="12" font-weight="bold">ESTACIÓN / AV. MAR</text>
+
+                                <!-- Pin Pulsante de la Tienda -->
+                                <circle cx="235" cy="145" r="24" fill="#ff007f" fill-opacity="0.2">
+                                    <animate attributeName="r" values="12;32;12" dur="2.5s" repeatCount="indefinite"/>
+                                    <animate attributeName="opacity" values="0.7;0;0.7" dur="2.5s" repeatCount="indefinite"/>
+                                </circle>
+                                <circle cx="235" cy="145" r="8" fill="#00f3ff" stroke="#ffffff" stroke-width="2.5"/>
+                                <rect x="165" y="102" width="140" height="26" rx="6" fill="#0d101d" stroke="#00f3ff" stroke-width="1.5"/>
+                                <text x="235" y="119" text-anchor="middle" fill="#00f3ff" font-family="Orbitron" font-size="10" font-weight="bold">UTIEL NEXUS GAMING</text>
+                            </svg>
+                        </div>
+
+                        <div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                            <span class="text-xs text-slate-400">¿Vienes en coche? Parking gratuito a 80m.</span>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Utiel+46300+Valencia" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto text-center px-4 py-2 rounded-xl bg-neonCyan/15 hover:bg-neonCyan text-neonCyan hover:text-nexusBg border border-neonCyan font-tech font-bold uppercase text-xs tracking-wider transition-all">
+                                <i class="fas fa-external-link-alt mr-1.5"></i>Abrir en Google Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER COMPLETO -->
+    <footer class="relative z-10 bg-nexusBg border-t border-neonCyan/20 pt-14 pb-10 text-slate-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-slate-800/80">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <i class="fas fa-gamepad text-2xl text-neonCyan"></i>
+                        <span class="font-display font-black text-xl text-white">UTIEL <span class="text-neonPink">NEXUS</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Tu tienda independiente de videojuegos, cultura geek y eSports en Utiel (Valencia). Apoyando el comercio local con pasión gamer.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-display text-sm font-bold text-white uppercase tracking-wider mb-3">Navegación Rápida</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#catalogo" class="hover:text-neonCyan transition-colors">Catálogo PS5, Switch, PC y Retro</a></li>
+                        <li><a href="#zona-gamer" class="hover:text-neonPink transition-colors">Torneos Presenciales en Utiel</a></li>
+                        <li><a href="#plan-renove" class="hover:text-neonGreen transition-colors">Calculadora Plan Renove</a></li>
+                        <li><a href="#ubicacion" class="hover:text-neonCyan transition-colors">Horarios y Ubicación (46300)</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display text-sm font-bold text-white uppercase tracking-wider mb-3">Comunidad Utiel Nexus</h4>
+                    <p class="text-sm text-slate-400 mb-4">Síguenos para enterarte de reposiciones de consolas y torneos relámpago.</p>
+                    <div class="flex items-center gap-3">
+                        <a href="#inicio" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-nexusSurface border border-slate-700 hover:border-neonPink text-white hover:text-neonPink flex items-center justify-center transition-all">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#inicio" aria-label="Twitch" class="w-10 h-10 rounded-xl bg-nexusSurface border border-slate-700 hover:border-neonPurple text-white hover:text-neonPurple flex items-center justify-center transition-all">
+                            <i class="fab fa-twitch"></i>
+                        </a>
+                        <a href="#inicio" aria-label="Discord" class="w-10 h-10 rounded-xl bg-nexusSurface border border-slate-700 hover:border-neonCyan text-white hover:text-neonCyan flex items-center justify-center transition-all">
+                            <i class="fab fa-discord"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p>© 2026 <strong class="text-slate-300">Utiel Nexus Gaming</strong> • Calle Real 24, 46300 Utiel (Valencia).</p>
+                <p class="font-tech uppercase tracking-wider text-neonCyan">Proyecto Web Autocontenido • Listo para GitHub Pages</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODALES INTERACTIVOS (FICHA DE JUEGO, CARRITO Y RESERVA DE TORNEO)    -->
+    <!-- ===================================================================== -->
+
+    <!-- Modal 1: Ficha Detallada del Videojuego -->
+    <div id="game-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="relative w-full max-w-2xl bg-nexusCard border border-neonCyan/50 rounded-3xl p-6 sm:p-8 box-glow-cyan animate-fade-up max-h-[90vh] overflow-y-auto">
+            <button id="close-game-modal" aria-label="Cerrar ficha" class="absolute top-5 right-5 w-10 h-10 rounded-xl bg-nexusSurface border border-slate-700 text-slate-300 hover:text-neonPink flex items-center justify-center">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="game-modal-content"></div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Cajón Lateral / Modal de Carrito de Compra -->
+    <div id="cart-modal" class="fixed inset-0 z-50 hidden justify-end bg-black/75 backdrop-blur-sm">
+        <div class="w-full max-w-md bg-nexusCard border-l border-neonCyan/40 h-full flex flex-col justify-between p-6 shadow-2xl animate-fade-up">
+            <div>
+                <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-5">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fas fa-shopping-bag text-neonCyan text-xl"></i>
+                        <h3 class="font-display font-bold text-xl text-white">TU CESTA NEXUS</h3>
+                    </div>
+                    <button id="close-cart-btn" aria-label="Cerrar carrito" class="w-9 h-9 rounded-xl bg-nexusSurface text-slate-300 hover:text-neonPink flex items-center justify-center">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <!-- Lista de productos en el carrito -->
+                <div id="cart-items-container" class="space-y-3 max-h-[45vh] overflow-y-auto pr-1">
+                    <!-- Dinámico -->
+                </div>
+            </div>
+
+            <!-- Resumen y Método de Entrega en Utiel -->
+            <div class="border-t border-slate-800 pt-4 space-y-4">
+                <div>
+                    <label class="block font-tech uppercase text-xs tracking-wider text-slate-400 mb-1.5">Método de entrega:</label>
+                    <select id="delivery-method" class="w-full bg-nexusSurface border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:border-neonCyan focus:outline-none">
+                        <option value="0">🏪 Recogida en Tienda Utiel (Gratis • Lista en 30 min)</option>
+                        <option value="2.95">🛵 Reparto hoy en comarca Requena-Utiel (+2,95 €)</option>
+                    </select>
+                </div>
+
+                <div class="flex items-center justify-between text-lg font-display font-bold">
+                    <span class="text-slate-300">TOTAL:</span>
+                    <span id="cart-total" class="text-neonCyan text-2xl">0,00 €</span>
+                </div>
+
+                <button id="checkout-btn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-neonCyan to-neonPink text-nexusBg font-display font-black uppercase tracking-wider text-sm shadow-[0_0_20px_rgba(0,243,255,0.4)] hover:brightness-110 transition-all">
+                    Confirmar Reserva en Utiel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Reserva Rápida de Torneo -->
+    <div id="tournament-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="relative w-full max-w-md bg-nexusCard border border-neonPink/50 rounded-3xl p-6 sm:p-8 box-glow-pink animate-fade-up">
+            <button onclick="closeTournamentModal()" aria-label="Cerrar reserva" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-nexusSurface text-slate-300 hover:text-neonPink flex items-center justify-center">
+                <i class="fas fa-times"></i>
+            </button>
+            <span class="text-xs font-tech font-bold uppercase tracking-widest text-neonPink">Inscripción Presencial • Utiel</span>
+            <h3 id="tournament-modal-title" class="font-display font-bold text-2xl text-white mt-1 mb-4">Torneo</h3>
+            <form id="tournament-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-tech uppercase text-slate-400 mb-1">Tu Nombre o Nickname Gamer</label>
+                    <input type="text" required placeholder="Ej. AlexUtiel_99" class="w-full bg-nexusSurface border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:border-neonPink focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-tech uppercase text-slate-400 mb-1">Teléfono / WhatsApp de contacto</label>
+                    <input type="tel" required placeholder="Ej. 600 123 456" class="w-full bg-nexusSurface border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:border-neonPink focus:outline-none">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-neonPink hover:bg-pink-600 text-white font-display font-bold uppercase tracking-wider text-sm shadow-[0_0_15px_rgba(255,0,127,0.4)] transition-all">
+                    Confirmar Mi Plaza
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notificación Flotante (Toast) -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-nexusCard border border-neonCyan text-white px-5 py-3.5 rounded-2xl shadow-[0_0_25px_rgba(0,243,255,0.35)] flex items-center gap-3">
+            <i class="fas fa-check-circle text-neonGreen text-lg"></i>
+            <span id="toast-message" class="text-sm font-medium">Producto añadido</span>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT INTEGRADO (CATÁLOGO, FILTROS, CARRITO, PLAN RENOVE, CANVAS)-->
+    <!-- ===================================================================== -->
+    <script>
+        // 1. BASE DE DATOS DE VIDEOJUEGOS EN STOCK EN UTIEL
+        const gamesDatabase = [
+            {
+                id: 1,
+                title: "Cyberpunk 2077: Ultimate Edition",
+                platform: "PS5",
+                genre: "RPG / Acción",
+                price: 54.95,
+                oldPrice: 69.95,
+                rating: 4.9,
+                badge: "TOP VENTAS UTIEL",
+                badgeColor: "bg-neonPink text-white",
+                gradient: "from-yellow-500/30 via-pink-600/30 to-cyan-500/30",
+                icon: "fa-city",
+                stock: 4,
+                synopsis: "Sumérgete en Night City con el juego base y la expansión Phantom Liberty incluida en disco. Incluye mapa físico y pegatinas exclusivas en nuestra tienda de Utiel.",
+                specs: "4K 60FPS • Ray Tracing • Voces y textos en Español"
+            },
+            {
+                id: 2,
+                title: "The Legend of Zelda: Tears of the Kingdom",
+                platform: "Switch",
+                genre: "Aventura / Mundo Abierto",
+                price: 59.90,
+                oldPrice: null,
+                rating: 5.0,
+                badge: "IMPRESCINDIBLE",
+                badgeColor: "bg-neonGreen text-nexusBg",
+                gradient: "from-emerald-500/30 via-teal-600/30 to-amber-400/30",
+                icon: "fa-hat-wizard",
+                stock: 6,
+                synopsis: "Explora los vastos cielos y las profundidades de Hyrule creando tus propios vehículos y armas con la ultramano de Link.",
+                specs: "Modo Portátil y TV • 1 Jugador • Textos en Español"
+            },
+            {
+                id: 3,
+                title: "EA Sports FC 26",
+                platform: "PS5",
+                genre: "Deportes",
+                price: 64.95,
+                oldPrice: 79.95,
+                rating: 4.7,
+                badge: "TORNEO VIERNES",
+                badgeColor: "bg-neonCyan text-nexusBg",
+                gradient: "from-blue-600/30 via-cyan-500/30 to-emerald-500/30",
+                icon: "fa-futbol",
+                stock: 9,
+                synopsis: "La experiencia definitiva de fútbol con tecnología HyperMotionV, modo Rush 5v5 y plantillas actualizadas. Juego oficial de nuestros torneos de los viernes en Utiel.",
+                specs: "1-4 Jugadores Local • Online Crossplay • Comentarios en Español"
+            },
+            {
+                id: 4,
+                title: "Elden Ring: Shadow of the Erdtree",
+                platform: "PC",
+                genre: "Action RPG / Souls",
+                price: 69.95,
+                oldPrice: 79.95,
+                rating: 4.9,
+                badge: "EDICIÓN CAJA PC",
+                badgeColor: "bg-amber-400 text-nexusBg",
+                gradient: "from-amber-600/30 via-orange-700/30 to-yellow-500/30",
+                icon: "fa-ring",
+                stock: 3,
+                synopsis: "Adéntrate en las Tierras Sombrías y desvela los secretos ocultos de Miquella en la expansión más aclamada de la década.",
+                specs: "Código Steam + Libro de arte digital • Compatible Steam Deck"
+            },
+            {
+                id: 5,
+                title: "Mario Kart 8 Deluxe",
+                platform: "Switch",
+                genre: "Carreras Arcade",
+                price: 49.95,
+                oldPrice: 59.95,
+                rating: 4.9,
+                badge: "OFERTA LOCAL",
+                badgeColor: "bg-neonPink text-white",
+                gradient: "from-red-600/30 via-blue-500/30 to-yellow-400/30",
+                icon: "fa-flag-checkered",
+                stock: 7,
+                synopsis: "48 circuitos llenos de adrenalina y diversión multijugador local para hasta 4 amigos en una misma consola.",
+                specs: "1-4 Jugadores Local • 12 Online • Español"
+            },
+            {
+                id: 6,
+                title: "God of War Ragnarök",
+                platform: "PS5",
+                genre: "Acción / Aventura",
+                price: 49.90,
+                oldPrice: 79.95,
+                rating: 4.9,
+                badge: "-37% DESCUENTO",
+                badgeColor: "bg-neonGreen text-nexusBg",
+                gradient: "from-sky-500/30 via-blue-800/30 to-indigo-900/40",
+                icon: "fa-shield-halved",
+                stock: 5,
+                synopsis: "Kratos y Atreus deben viajar a cada uno de los Nueve Reinos en busca de respuestas mientras las fuerzas asgardianas se preparan para la batalla profetizada.",
+                specs: "Audio 3D Tempest • Gatillos Adaptativos DualSense"
+            },
+            {
+                id: 7,
+                title: "Pokémon Esmeralda (GBA Original)",
+                platform: "Retro",
+                genre: "RPG Clásico",
+                price: 74.95,
+                oldPrice: null,
+                rating: 5.0,
+                badge: "JOYA RETRO UTIEL",
+                badgeColor: "bg-neonPurple text-white",
+                gradient: "from-emerald-600/40 via-green-800/30 to-teal-900/40",
+                icon: "fa-dragon",
+                stock: 1,
+                synopsis: "Cartucho original PAL España verificado por nuestro equipo técnico en Utiel, con pila interna recién cambiada para guardar partida y eventos de reloj.",
+                specs: "Game Boy Advance • Cartucho PAL ESP • Garantía Nexus 1 año"
+            },
+            {
+                id: 8,
+                title: "Baldur's Gate 3 (Deluxe PC)",
+                platform: "PC",
+                genre: "Rol Táctico",
+                price: 59.95,
+                oldPrice: null,
+                rating: 5.0,
+                badge: "JUEGO DEL AÑO",
+                badgeColor: "bg-neonCyan text-nexusBg",
+                gradient: "from-purple-700/35 via-rose-700/30 to-amber-500/30",
+                icon: "fa-dice-d20",
+                stock: 4,
+                synopsis: "Reúne a tu grupo y regresa a los Reinos Olvidados en una historia de amistad, traición, sacrificio y supervivencia basada en Dungeons & Dragons.",
+                specs: "Cooperativo Pantalla Dividida y Online • +120 horas"
+            }
+        ];
+
+        // Estado global de la aplicación
+        let currentPlatform = "ALL";
+        let searchQuery = "";
+        let sortBy = "featured";
+        let cart = [];
+
+        // Referencias al DOM
+        const gamesGrid = document.getElementById("games-grid");
+        const noResults = document.getElementById("no-results");
+        const searchInput = document.getElementById("search-input");
+        const sortSelect = document.getElementById("sort-select");
+        const filterBtns = document.querySelectorAll(".filter-btn");
+
+        // 2. RENDERIZADO DEL CATÁLOGO
+        function renderGames() {
+            let filtered = gamesDatabase.filter(game => {
+                const matchesPlatform = currentPlatform === "ALL" || game.platform === currentPlatform;
+                const matchesSearch = game.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                      game.genre.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                      game.platform.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchesPlatform && matchesSearch;
+            });
+
+            // Ordenación
+            if (sortBy === "price-asc") {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortBy === "price-desc") {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (sortBy === "rating") {
+                filtered.sort((a, b) => b.rating - a.rating);
+            }
+
+            gamesGrid.innerHTML = "";
+
+            if (filtered.length === 0) {
+                gamesGrid.classList.add("hidden");
+                noResults.classList.remove("hidden");
+                return;
+            }
+
+            gamesGrid.classList.remove("hidden");
+            noResults.classList.add("hidden");
+
+            filtered.forEach(game => {
+                const card = document.createElement("article");
+                card.className = "game-card bg-nexusCard border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between animate-fade-up";
+                card.innerHTML = `
+                    <div>
+                        <!-- Carátula ilustrada neón -->
+                        <div class="relative h-44 bg-gradient-to-br ${game.gradient} p-4 flex flex-col justify-between border-b border-white/10 overflow-hidden">
+                            <div class="flex items-center justify-between z-10">
+                                <span class="px-2.5 py-1 rounded-lg bg-nexusBg/85 backdrop-blur-md text-xs font-tech font-bold uppercase tracking-wider text-neonCyan border border-neonCyan/30">
+                                    ${game.platform}
+                                </span>
+                                <span class="px-2.5 py-1 rounded-lg text-[11px] font-tech font-bold uppercase tracking-wider ${game.badgeColor}">
+                                    ${game.badge}
+                                </span>
+                            </div>
+
+                            <!-- Icono central brillante -->
+                            <div class="my-auto flex items-center justify-center z-10">
+                                <div class="w-16 h-16 rounded-2xl bg-nexusBg/70 border border-white/15 flex items-center justify-center shadow-lg">
+                                    <i class="fas ${game.icon} text-3xl text-white drop-shadow-[0_0_10px_rgba(0,243,255,0.8)]"></i>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between text-xs z-10">
+                                <span class="text-amber-300 font-bold"><i class="fas fa-star mr-1"></i>${game.rating.toFixed(1)}</span>
+                                <span class="text-neonGreen font-semibold"><i class="fas fa-circle text-[8px] mr-1 animate-pulse"></i>${game.stock} en Utiel</span>
+                            </div>
+                        </div>
+
+                        <!-- Información del título -->
+                        <div class="p-5">
+                            <span class="text-xs font-tech uppercase tracking-wider text-slate-400">${game.genre}</span>
+                            <h3 class="font-display font-bold text-lg text-white mt-1 mb-2 line-clamp-2 min-h-[3.2rem]">${game.title}</h3>
+                            
+                            <div class="flex items-baseline gap-2 mb-4">
+                                <span class="font-display font-black text-2xl text-neonCyan">${game.price.toFixed(2).replace('.', ',')} €</span>
+                                ${game.oldPrice ? `<span class="text-xs text-slate-500 line-through">${game.oldPrice.toFixed(2).replace('.', ',')} €</span>` : ''}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botones de Acción -->
+                    <div class="px-5 pb-5 pt-0 flex items-center gap-2">
+                        <button onclick="openGameModal(${game.id})" class="flex-1 py-2.5 px-3 rounded-xl bg-nexusSurface hover:bg-slate-800 text-slate-200 border border-slate-700 font-tech font-bold uppercase text-xs tracking-wider transition-all">
+                            <i class="fas fa-eye mr-1 text-neonCyan"></i>Ficha
+                        </button>
+                        <button onclick="addToCart(${game.id})" class="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-neonPink to-purple-600 hover:brightness-110 text-white font-tech font-bold uppercase text-xs tracking-wider shadow-[0_0_12px_rgba(255,0,127,0.35)] transition-all">
+                            <i class="fas fa-cart-plus mr-1"></i>Añadir
+                        </button>
+                    </div>
+                `;
+                gamesGrid.appendChild(card);
+            });
+        }
+
+        // Eventos de Filtro y Búsqueda
+        filterBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                filterBtns.forEach(b => {
+                    b.className = "filter-btn px-4 py-2 rounded-xl font-tech font-bold uppercase text-sm tracking-wider bg-nexusSurface text-slate-300 hover:text-white border border-slate-700 transition-all";
+                });
+                btn.className = "filter-btn active px-4 py-2 rounded-xl font-tech font-bold uppercase text-sm tracking-wider bg-neonCyan text-nexusBg shadow-[0_0_15px_rgba(0,243,255,0.4)] transition-all";
+                currentPlatform = btn.dataset.platform;
+                renderGames();
+            });
+        });
+
+        searchInput.addEventListener("input", (e) => {
+            searchQuery = e.target.value;
+            renderGames();
+        });
+
+        sortSelect.addEventListener("change", (e) => {
+            sortBy = e.target.value;
+            renderGames();
+        });
+
+        document.getElementById("reset-filters-btn").addEventListener("click", () => {
+            currentPlatform = "ALL";
+            searchQuery = "";
+            searchInput.value = "";
+            filterBtns[0].click();
+        });
+
+        // 3. MODAL DE FICHA DE VIDEOJUEGO
+        const gameModal = document.getElementById("game-modal");
+        const gameModalContent = document.getElementById("game-modal-content");
+
+        function openGameModal(id) {
+            const game = gamesDatabase.find(g => g.id === id);
+            if (!game) return;
+
+            gameModalContent.innerHTML = `
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                    <span class="px-3 py-1 rounded-lg bg-neonCyan/20 text-neonCyan font-tech font-bold text-xs uppercase">${game.platform}</span>
+                    <span class="px-3 py-1 rounded-lg ${game.badgeColor} font-tech font-bold text-xs uppercase">${game.badge}</span>
+                    <span class="text-xs text-neonGreen font-semibold ml-auto"><i class="fas fa-store mr-1"></i>Disponible ahora en Utiel (${game.stock} uds.)</span>
+                </div>
+                <h3 class="font-display font-bold text-2xl sm:text-3xl text-white mb-2">${game.title}</h3>
+                <p class="text-xs font-tech uppercase tracking-widest text-neonPink mb-4">${game.genre} • Valoración: ${game.rating}/5 ★</p>
+                
+                <div class="bg-nexusSurface/90 border border-slate-800 rounded-2xl p-4 mb-5">
+                    <h4 class="font-tech font-bold uppercase text-xs text-neonCyan tracking-wider mb-1.5">Sinopsis y Detalles:</h4>
+                    <p class="text-sm text-slate-300 leading-relaxed mb-3">${game.synopsis}</p>
+                    <p class="text-xs text-slate-400 border-t border-slate-800 pt-2.5"><strong class="text-white">Ficha Técnica:</strong> ${game.specs}</p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                    <div>
+                        <span class="text-xs text-slate-400 block">Precio en tienda Utiel:</span>
+                        <span class="font-display font-black text-3xl text-neonCyan">${game.price.toFixed(2).replace('.', ',')} €</span>
+                    </div>
+                    <button onclick="addToCart(${game.id}); closeGameModal();" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-neonPink to-purple-600 text-white font-display font-bold uppercase text-xs tracking-wider shadow-[0_0_20px_rgba(255,0,127,0.4)] hover:brightness-110 transition-all">
+                        <i class="fas fa-cart-plus mr-2"></i>Reservar / Añadir a Cesta
+                    </button>
+                </div>
+            `;
+            gameModal.classList.remove("hidden");
+            gameModal.classList.add("flex");
+        }
+
+        function closeGameModal() {
+            gameModal.classList.add("hidden");
+            gameModal.classList.remove("flex");
+        }
+        document.getElementById("close-game-modal").addEventListener("click", closeGameModal);
+
+        // 4. CARRITO DE COMPRAS INTERACTIVO
+        const cartModal = document.getElementById("cart-modal");
+        const cartItemsContainer = document.getElementById("cart-items-container");
+        const cartBadge = document.getElementById("cart-badge");
+        const cartTotal = document.getElementById("cart-total");
+        const deliveryMethod = document.getElementById("delivery-method");
+
+        function addToCart(id) {
+            const game = gamesDatabase.find(g => g.id === id);
+            if (!game) return;
+
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...game, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`"${game.title}" añadido a tu cesta`);
+        }
+
+        function changeQty(id, delta) {
+            const idx = cart.findIndex(item => item.id === id);
+            if (idx === -1) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+            cartBadge.textContent = totalItems;
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="text-center py-12 text-slate-400">
+                        <i class="fas fa-ghost text-4xl text-slate-600 mb-3"></i>
+                        <p class="text-sm">Tu cesta está vacía.</p>
+                        <p class="text-xs mt-1">Explora nuestro catálogo de Utiel para reservar tus juegos.</p>
+                    </div>
+                `;
+                cartTotal.textContent = "0,00 €";
+                return;
+            }
+
+            cartItemsContainer.innerHTML = "";
+            let subtotal = 0;
+
+            cart.forEach(item => {
+                subtotal += item.price * item.qty;
+                const row = document.createElement("div");
+                row.className = "flex items-center justify-between gap-3 bg-nexusSurface border border-slate-800 p-3 rounded-xl";
+                row.innerHTML = `
+                    <div class="flex-1 min-w-0">
+                        <span class="text-[10px] font-tech uppercase text-neonCyan font-bold">${item.platform}</span>
+                        <h4 class="text-sm font-bold text-white truncate">${item.title}</h4>
+                        <span class="text-xs text-neonPink font-semibold">${(item.price * item.qty).toFixed(2).replace('.', ',')} €</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="changeQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-nexusCard border border-slate-700 text-white hover:border-neonPink">-</button>
+                        <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                        <button onclick="changeQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-nexusCard border border-slate-700 text-white hover:border-neonCyan">+</button>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(row);
+            });
+
+            const shipping = parseFloat(deliveryMethod.value);
+            const finalTotal = subtotal + shipping;
+            cartTotal.textContent = `${finalTotal.toFixed(2).replace('.', ',')} €`;
+        }
+
+        deliveryMethod.addEventListener("change", updateCartUI);
+
+        document.getElementById("open-cart-btn").addEventListener("click", () => {
+            updateCartUI();
+            cartModal.classList.remove("hidden");
+            cartModal.classList.add("flex");
+        });
+
+        document.getElementById("close-cart-btn").addEventListener("click", () => {
+            cartModal.classList.add("hidden");
+            cartModal.classList.remove("flex");
+        });
+
+        document.getElementById("checkout-btn").addEventListener("click", () => {
+            if (cart.length === 0) {
+                showToast("Añade primero algún juego a tu cesta");
+                return;
+            }
+            cart = [];
+            updateCartUI();
+            cartModal.classList.add("hidden");
+            cartModal.classList.remove("flex");
+            showToast("¡Reserva confirmada! Te esperamos en Calle Real 24, Utiel.");
+        });
+
+        // 5. CALCULADORA PLAN RENOVE UTIEL
+        const renoveType = document.getElementById("renove-type");
+        const renoveCondition = document.getElementById("renove-condition");
+        const renoveResult = document.getElementById("renove-result");
+
+        function calculateRenove() {
+            const base = parseFloat(renoveType.value);
+            const mult = parseFloat(renoveCondition.value);
+            const total = (base * mult).toFixed(2).replace('.', ',');
+            renoveResult.textContent = `${total} €`;
+        }
+        renoveType.addEventListener("change", calculateRenove);
+        renoveCondition.addEventListener("change", calculateRenove);
+
+        // 6. MODAL RESERVA DE TORNEOS
+        const tournamentModal = document.getElementById("tournament-modal");
+        const tournamentModalTitle = document.getElementById("tournament-modal-title");
+
+        function openTournamentModal(title) {
+            tournamentModalTitle.textContent = title;
+            tournamentModal.classList.remove("hidden");
+            tournamentModal.classList.add("flex");
+        }
+
+        function closeTournamentModal() {
+            tournamentModal.classList.add("hidden");
+            tournamentModal.classList.remove("flex");
+        }
+
+        document.getElementById("tournament-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            closeTournamentModal();
+            e.target.reset();
+            showToast("¡Plaza reservada para el torneo en Utiel Nexus!");
+        });
+
+        // 7. MENÚ MÓVIL Y NOTIFICACIONES TOAST
+        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        mobileMenuBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+        mobileMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => mobileMenu.classList.add("hidden")));
+
+        let toastTimeout = null;
+        function showToast(msg) {
+            const toast = document.getElementById("toast-notification");
+            document.getElementById("toast-message").textContent = msg;
+            toast.classList.remove("translate-y-24", "opacity-0");
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add("translate-y-24", "opacity-0");
+            }, 3400);
+        }
+
+        // 8. ANIMACIÓN DE PARTÍCULAS NEÓN EN CANVAS DE FONDO
+        const canvas = document.getElementById("neon-particles");
+        const ctx = canvas.getContext("2d");
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", resizeCanvas);
+        resizeCanvas();
+
+        const colors = ["#00f3ff", "#ff007f", "#9d4edd"];
+        for (let i = 0; i < 38; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 2 + 0.8,
+                vx: (Math.random() - 0.5) * 0.4,
+                vy: (Math.random() - 0.5) * 0.4,
+                color: colors[Math.floor(Math.random() * colors.length)]
+            });
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = p.color;
+                ctx.fill();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        // Inicialización al cargar
+        window.onload = () => {
+            renderGames();
+            updateCartUI();
+            animateParticles();
+        };
+    </script>
+</body>
+</html>
