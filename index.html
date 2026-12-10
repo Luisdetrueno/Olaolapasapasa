@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMALLVILLE | El Camino hacia el Mañana</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Tipografía cinematográfica y periodística -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                        cinematic: ['Cinzel', 'serif'],
+                        typewriter: ['Courier Prime', 'monospace'],
+                    },
+                    colors: {
+                        svBlue: '#0B192C',
+                        svRoyal: '#1E3E62',
+                        svRed: '#B8001F',
+                        svCrimson: '#E50914',
+                        svGold: '#F4CE14',
+                        kryptonite: '#39FF14',
+                        kryptoniteDark: '#166534',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Textura sutil de corcho para el Muro de lo Extraño */
+        .corkboard-bg {
+            background-color: #2b2118;
+            background-image: radial-gradient(#3d2e22 1px, transparent 1px), radial-gradient(#1f1710 1px, #2b2118 1px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+        }
+        /* Efecto de brillo de Kryptonita */
+        .kryptonite-glow {
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.4);
+        }
+        .kryptonite-glow:hover {
+            box-shadow: 0 0 25px rgba(57, 255, 20, 0.75);
+        }
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B192C;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #B8001F;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F4CE14;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-svRed selection:text-white">
+
+    <!-- 2. BARRA DE NAVEGACIÓN STICKY Y FLUIDA -->
+    <nav class="sticky top-0 z-50 bg-svBlue/90 backdrop-blur-md border-b border-svGold/20 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#inicio" class="flex items-center space-x-2 group">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-svRed via-svCrimson to-svGold p-0.5 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                        <div class="w-full h-full bg-svBlue rounded-md flex items-center justify-center">
+                            <span class="font-cinematic font-extrabold text-svGold text-xl">S</span>
+                        </div>
+                    </div>
+                    <span class="font-display font-bold text-2xl tracking-widest text-white group-hover:text-svGold transition-colors">
+                        SMALLVILLE
+                    </span>
+                </a>
+
+                <!-- Enlaces Desktop -->
+                <div class="hidden md:flex items-center space-x-6 text-sm font-semibold tracking-wider uppercase">
+                    <a href="#historia" class="text-slate-300 hover:text-svGold transition-colors py-2">Historia</a>
+                    <a href="#personajes" class="text-slate-300 hover:text-svGold transition-colors py-2">Personajes</a>
+                    <a href="#muro-extrano" class="text-slate-300 hover:text-kryptonite transition-colors py-2 flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-kryptonite animate-ping"></span>
+                        Wall of Weird
+                    </a>
+                    <a href="#temporadas" class="text-slate-300 hover:text-svGold transition-colors py-2">10 Temporadas</a>
+                    <a href="#trivia" class="text-slate-300 hover:text-svGold transition-colors py-2">Curiosidades</a>
+                </div>
+
+                <!-- Botón Menú Móvil -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" aria-label="Abrir menú" class="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-svBlue border-b border-slate-800 px-4 pt-2 pb-4 space-y-2">
+            <a href="#historia" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-200 hover:bg-svRoyal hover:text-svGold">Historia y Sinopsis</a>
+            <a href="#personajes" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-200 hover:bg-svRoyal hover:text-svGold">Personajes Principales</a>
+            <a href="#muro-extrano" class="block px-3 py-2 rounded-lg text-base font-medium text-kryptonite hover:bg-svRoyal">El Muro de lo Extraño</a>
+            <a href="#temporadas" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-200 hover:bg-svRoyal hover:text-svGold">Guía de Temporadas</a>
+            <a href="#trivia" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-200 hover:bg-svRoyal hover:text-svGold">Trivia y The Torch</a>
+        </div>
+    </nav>
+
+    <!-- 1. CABECERA HERO IMPACTANTE -->
+    <header id="inicio" class="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-gradient-to-b from-svBlue via-slate-950 to-slate-950">
+        <!-- Efectos de luz ambientales (Rojo, Azul y Dorado) -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute -top-24 -left-24 w-96 h-96 bg-svRed/30 rounded-full blur-3xl animate-pulse-slow"></div>
+            <div class="absolute top-1/3 -right-24 w-96 h-96 bg-blue-600/25 rounded-full blur-3xl animate-pulse-slow"></div>
+            <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-64 bg-svGold/15 rounded-full blur-3xl"></div>
+            <!-- Lluvia de meteoritos sutil en SVG -->
+            <svg class="absolute inset-0 w-full h-full opacity-20" xmlns="http://www.w3.org/2000/svg">
+                <line x1="10%" y1="0%" x2="25%" y2="35%" stroke="#39FF14" stroke-width="1.5" stroke-dasharray="4 8"/>
+                <line x1="75%" y1="5%" x2="90%" y2="40%" stroke="#F4CE14" stroke-width="1.5" stroke-dasharray="6 10"/>
+                <line x1="45%" y1="0%" x2="60%" y2="30%" stroke="#E50914" stroke-width="1" stroke-dasharray="3 9"/>
+            </svg>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-16">
+            <!-- Insignia superior -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/80 border border-svGold/40 text-svGold text-xs sm:text-sm font-semibold tracking-widest uppercase mb-6 shadow-lg">
+                <i class="fas fa-meteor text-svCrimson"></i>
+                <span>2001 – 2011 • Diez Temporadas de Leyenda</span>
+            </div>
+
+            <!-- Título Principal -->
+            <h1 class="font-display font-bold text-5xl sm:text-7xl md:text-8xl tracking-wider uppercase text-transparent bg-clip-text bg-gradient-to-r from-white via-svGold to-svCrimson drop-shadow-sm mb-4">
+                SMALLVILLE
+            </h1>
+
+            <!-- Lema Icónico -->
+            <p class="font-cinematic text-xl sm:text-2xl md:text-3xl text-svGold tracking-widest uppercase font-semibold mb-6">
+                "No Flights, No Tights" <span class="block sm:inline text-slate-300 text-base sm:text-xl font-sans font-normal normal-case tracking-normal">— Sin vuelos, sin mallas. Solo el origen del héroe.</span>
+            </p>
+
+            <p class="max-w-2xl mx-auto text-slate-300 text-base sm:text-lg leading-relaxed mb-10">
+                Antes de la capa roja y los cielos de Metrópolis, hubo un joven granjero en Kansas intentando comprender su destino entre lluvias de meteoritos, secretos familiares y la amistad que cambiaría el mundo para siempre.
+            </p>
+
+            <!-- Reproductor Simulado de la Canción Icónica "Save Me" -->
+            <div class="max-w-md mx-auto bg-slate-900/90 backdrop-blur-md border border-slate-700/80 rounded-2xl p-4 mb-10 shadow-2xl">
+                <div class="flex items-center justify-between gap-4">
+                    <button id="play-theme-btn" class="w-12 h-12 rounded-xl bg-gradient-to-tr from-svRed to-svGold text-slate-950 flex items-center justify-center shadow-lg hover:scale-105 transition-transform focus:outline-none" aria-label="Reproducir intro Save Me">
+                        <i id="play-icon" class="fas fa-play text-lg ml-0.5"></i>
+                    </button>
+                    <div class="flex-1 text-left">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-svGold">Intro Oficial</span>
+                            <span id="audio-status" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">Listo</span>
+                        </div>
+                        <p class="font-display text-lg text-white tracking-wide">"Save Me" — Remy Zero</p>
+                        <p id="lyric-line" class="text-xs text-slate-400 italic truncate">"Somebody saaaave me, let your warm hands break right through..."</p>
+                    </div>
+                </div>
+                <!-- Barra de progreso visual -->
+                <div class="w-full bg-slate-800 h-1.5 rounded-full mt-3 overflow-hidden">
+                    <div id="theme-progress" class="bg-gradient-to-r from-svRed via-svGold to-blue-500 h-full w-0 transition-all duration-300"></div>
+                </div>
+            </div>
+
+            <!-- Botones de Acción -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#historia" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-svRed hover:bg-svCrimson text-white font-bold tracking-wide uppercase shadow-lg shadow-svRed/30 transition-all hover:-translate-y-0.5">
+                    Explorar la Historia
+                </a>
+                <a href="#muro-extrano" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-kryptonite border border-kryptonite/40 font-bold tracking-wide uppercase transition-all hover:-translate-y-0.5">
+                    <i class="fas fa-folder-open mr-2"></i>Abrir el Muro de lo Extraño
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. SECCIÓN SINOPSIS E HISTORIA -->
+    <section id="historia" class="py-20 bg-slate-950 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-svRed font-bold tracking-widest uppercase text-sm">De Kansas a Metrópolis</span>
+                <h2 class="font-display text-4xl sm:text-5xl font-bold text-white mt-2 mb-4">Sinopsis e Historia</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-svRed via-svGold to-blue-600 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Narrativa Principal -->
+                <div class="lg:col-span-7 space-y-6 text-slate-300 leading-relaxed text-base sm:text-lg">
+                    <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
+                        <h3 class="font-display text-2xl text-svGold mb-3 flex items-center gap-3">
+                            <i class="fas fa-meteor text-kryptonite"></i>
+                            Octubre de 1989: El Día que Cambió Smallville
+                        </h3>
+                        <p class="mb-4">
+                            Una devastadora lluvia de meteoritos golpea el tranquilo pueblo agrícola de <strong class="text-white">Smallville, Kansas</strong>. Entre el caos y la destrucción, Jonathan y Martha Kent encuentran a un niño pequeño junto a una nave espacial estrellada. Lo adoptan y lo llaman <strong class="text-svGold">Clark Kent</strong>. Ese mismo día, el joven heredero multimillonario <strong class="text-white">Lex Luthor</strong> pierde todo su cabello al quedar expuesto a la radiación de los fragmentos verdes.
+                        </p>
+                        <p class="mb-4">
+                            A lo largo de <strong class="text-white">10 temporadas (217 episodios)</strong>, la serie sigue la evolución de Clark desde un adolescente inseguro en la secundaria de Smallville —ocultando su fuerza sobrehumana, velocidad y visión calorífica— hasta convertirse en un periodista del <em class="text-svGold">Daily Planet</em> en Metrópolis.
+                        </p>
+                        <p>
+                            En su camino enfrenta a los "afectados por los meteoritos", descubre su herencia kryptoniana a través de Jor-El en la Fortaleza de la Soledad, vive el trágico descenso de su mejor amigo Lex hacia la oscuridad, y finalmente abraza su destino al ponerse el icónico traje de <strong class="text-svCrimson">Superman</strong> para salvar a la humanidad de Apokolips.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Hitos Cronológicos -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="p-5 rounded-2xl bg-gradient-to-r from-svBlue to-slate-900 border-l-4 border-kryptonite shadow-lg">
+                        <span class="text-xs font-bold uppercase tracking-wider text-kryptonite">1989 • El Origen</span>
+                        <h4 class="font-display text-xl text-white mt-1">La Lluvia de Meteoritos</h4>
+                        <p class="text-sm text-slate-400 mt-1">Kal-El llega a la Tierra mientras fragmentos de Krypton alteran para siempre la genética y el destino del pueblo.</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-gradient-to-r from-svBlue to-slate-900 border-l-4 border-svGold shadow-lg">
+                        <span class="text-xs font-bold uppercase tracking-wider text-svGold">2001 – 2005 • Temporadas 1-4</span>
+                        <h4 class="font-display text-xl text-white mt-1">Los Años de Secundaria y The Torch</h4>
+                        <p class="text-sm text-slate-400 mt-1">Clark salva a Lex en el puente Loeb, investiga misterios con Chloe Sullivan, ama en secreto a Lana Lang y descubre las piedras del conocimiento.</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-gradient-to-r from-svBlue to-slate-900 border-l-4 border-blue-500 shadow-lg">
+                        <span class="text-xs font-bold uppercase tracking-wider text-blue-400">2005 – 2008 • Temporadas 5-7</span>
+                        <h4 class="font-display text-xl text-white mt-1">La Fortaleza y la Ruptura</h4>
+                        <p class="text-sm text-slate-400 mt-1">Nace la Fortaleza de la Soledad, aparece Brainiac, Jonathan Kent muere trágicamente y la amistad entre Clark y Lex se rompe de forma irreversible.</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-gradient-to-r from-svBlue to-slate-900 border-l-4 border-svCrimson shadow-lg">
+                        <span class="text-xs font-bold uppercase tracking-wider text-svCrimson">2008 – 2011 • Temporadas 8-10</span>
+                        <h4 class="font-display text-xl text-white mt-1">Metrópolis, "La Mancha" y Superman</h4>
+                        <p class="text-sm text-slate-400 mt-1">Clark trabaja junto a Lois Lane en el Daily Planet, actúa como el vigilante "The Blur" y finalmente alza el vuelo como el Hombre de Acero.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SECCIÓN PERSONAJES PRINCIPALES -->
+    <section id="personajes" class="py-20 bg-gradient-to-b from-slate-950 via-svBlue/40 to-slate-950 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-svGold font-bold tracking-widest uppercase text-sm">Héroes, Aliados y Villanos</span>
+                <h2 class="font-display text-4xl sm:text-5xl font-bold text-white mt-2 mb-4">Personajes Principales</h2>
+                <p class="text-slate-400">Haz clic o pasa el cursor sobre cada expediente para descubrir su evolución a lo largo de la década.</p>
+            </div>
+
+            <div id="characters-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Las tarjetas se renderizan dinámicamente con JavaScript para mayor interactividad -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SECCIÓN EL MURO DE LO EXTRAÑO (WALL OF WEIRD) -->
+    <section id="muro-extrano" class="py-20 corkboard-bg border-y-4 border-amber-950 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Encabezado estilo periódico escolar The Torch -->
+            <div class="bg-amber-50 text-slate-900 p-6 sm:p-8 rounded-xl shadow-2xl border-2 border-slate-800 max-w-4xl mx-auto mb-14 transform -rotate-1">
+                <div class="flex flex-col sm:flex-row justify-between items-center border-b-2 border-slate-900 pb-3 mb-4 gap-2">
+                    <span class="font-typewriter text-xs font-bold uppercase tracking-widest bg-slate-900 text-amber-50 px-3 py-1 rounded">Archivo Confidencial • Smallville High</span>
+                    <span class="font-typewriter text-xs text-slate-700">Editora en Jefe: CHLOE SULLIVAN</span>
+                </div>
+                <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase tracking-tight text-center text-slate-900">
+                    EL MURO DE LO EXTRAÑO <span class="text-svRed">(WALL OF WEIRD)</span>
+                </h2>
+                <p class="font-typewriter text-center text-sm sm:text-base text-slate-700 mt-2">
+                    "Desde octubre de 1989, algo en las rocas de meteorito está alterando a los habitantes de nuestro pueblo. Aquí están las pruebas."
+                </p>
+            </div>
+
+            <!-- Subsección A: Espectro de la Kryptonita (Interactivo) -->
+            <div class="mb-16">
+                <h3 class="font-display text-2xl sm:text-3xl text-white uppercase tracking-wider mb-6 flex items-center gap-3">
+                    <i class="fas fa-gem text-kryptonite"></i>
+                    Clasificación de Fragmentos de Meteorito (Kryptonita)
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Kryptonita Verde -->
+                    <div class="bg-slate-900/95 border-2 border-kryptonite/60 rounded-2xl p-6 kryptonite-glow transition-all hover:-translate-y-1">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-10 h-10 rounded-full bg-kryptonite/20 border border-kryptonite flex items-center justify-center text-kryptonite">
+                                <i class="fas fa-radiation"></i>
+                            </span>
+                            <span class="font-typewriter text-xs text-kryptonite uppercase font-bold">Muestra #01</span>
+                        </div>
+                        <h4 class="font-display text-xl text-white mb-2">Kryptonita Verde</h4>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            La más común en Smallville. Debilita físicamente a Clark, anula sus poderes y puede ser letal con exposición prolongada. En humanos causa mutaciones extremas.
+                        </p>
+                    </div>
+
+                    <!-- Kryptonita Roja -->
+                    <div class="bg-slate-900/95 border-2 border-svCrimson/60 rounded-2xl p-6 shadow-[0_0_15px_rgba(229,9,20,0.35)] transition-all hover:-translate-y-1">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-10 h-10 rounded-full bg-svCrimson/20 border border-svCrimson flex items-center justify-center text-svCrimson">
+                                <i class="fas fa-fire"></i>
+                            </span>
+                            <span class="font-typewriter text-xs text-svCrimson uppercase font-bold">Muestra #02</span>
+                        </div>
+                        <h4 class="font-display text-xl text-white mb-2">Kryptonita Roja</h4>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Elimina por completo las inhibiciones morales de Clark, desatando su lado rebelde y egoísta (famosa por el anillo escolar de la Temporada 2 en Metrópolis).
+                        </p>
+                    </div>
+
+                    <!-- Kryptonita Azul -->
+                    <div class="bg-slate-900/95 border-2 border-blue-500/60 rounded-2xl p-6 shadow-[0_0_15px_rgba(59,130,246,0.35)] transition-all hover:-translate-y-1">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-10 h-10 rounded-full bg-blue-500/20 border border-blue-500 flex items-center justify-center text-blue-400">
+                                <i class="fas fa-shield-alt"></i>
+                            </span>
+                            <span class="font-typewriter text-xs text-blue-400 uppercase font-bold">Muestra #03</span>
+                        </div>
+                        <h4 class="font-display text-xl text-white mb-2">Kryptonita Azul</h4>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Anula temporalmente los poderes kryptonianos mientras esté en contacto con el portador, permitiéndole vivir como un humano normal sin causarle dolor físico.
+                        </p>
+                    </div>
+
+                    <!-- Kryptonita Negra -->
+                    <div class="bg-slate-900/95 border-2 border-purple-500/60 rounded-2xl p-6 shadow-[0_0_15px_rgba(168,85,247,0.35)] transition-all hover:-translate-y-1">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-10 h-10 rounded-full bg-purple-500/20 border border-purple-500 flex items-center justify-center text-purple-400">
+                                <i class="fas fa-code-branch"></i>
+                            </span>
+                            <span class="font-typewriter text-xs text-purple-400 uppercase font-bold">Muestra #04</span>
+                        </div>
+                        <h4 class="font-display text-xl text-white mb-2">Kryptonita Negra</h4>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Creada al sobrecalentar kryptonita verde. Tiene la capacidad de dividir la personalidad y el cuerpo de un individuo en dos seres opuestos: su lado noble y su lado oscuro.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subsección B: Recortes de Periódico y Villanos Icónicos -->
+            <div>
+                <h3 class="font-display text-2xl sm:text-3xl text-white uppercase tracking-wider mb-6 flex items-center gap-3">
+                    <i class="fas fa-thumbtack text-svCrimson"></i>
+                    Recortes Destacados & Amenazas de Smallville
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Recorte 1 -->
+                    <article class="bg-[#f4ebd0] text-slate-900 p-6 rounded-lg shadow-xl border border-amber-900/30 relative transform rotate-1 hover:rotate-0 transition-transform">
+                        <div class="w-4 h-4 rounded-full bg-svRed mx-auto -mt-8 mb-3 shadow-md border border-red-900"></div>
+                        <div class="border-b border-slate-800 pb-2 mb-3 flex justify-between items-center font-typewriter text-xs">
+                            <span class="font-bold">THE SMALLVILLE LEDGER</span>
+                            <span>NOV 2001</span>
+                        </div>
+                        <h4 class="font-display text-xl font-bold uppercase mb-2">"EL HOMBRE INSECTO DE SMALLVILLE HIGH"</h4>
+                        <p class="font-typewriter text-xs leading-relaxed text-slate-800">
+                            <strong>Caso #002 - Greg Arkin:</strong> Tras ser mordido por insectos expuestos a rocas de meteorito, el estudiante adquirió fuerza arácnida y obsesión por convertir a Lana Lang en su reina. Primer enfrentamiento clave de Clark.
+                        </p>
+                    </article>
+
+                    <!-- Recorte 2 -->
+                    <article class="bg-[#f4ebd0] text-slate-900 p-6 rounded-lg shadow-xl border border-amber-900/30 relative transform -rotate-1 hover:rotate-0 transition-transform">
+                        <div class="w-4 h-4 rounded-full bg-blue-600 mx-auto -mt-8 mb-3 shadow-md border border-blue-900"></div>
+                        <div class="border-b border-slate-800 pb-2 mb-3 flex justify-between items-center font-typewriter text-xs">
+                            <span class="font-bold">THE TORCH ARCHIVES</span>
+                            <span>FEB 2002</span>
+                        </div>
+                        <h4 class="font-display text-xl font-bold uppercase mb-2">"¿HOMBRE DE HIELO EN EL LAGO CRATER?"</h4>
+                        <p class="font-typewriter text-xs leading-relaxed text-slate-800">
+                            <strong>Caso #014 - Sean Kelvin:</strong> Al caer en un lago congelado repleto de meteoritos, su cuerpo perdió todo calor interno, obligándolo a absorber la energía térmica de sus víctimas para sobrevivir.
+                        </p>
+                    </article>
+
+                    <!-- Recorte 3 -->
+                    <article class="bg-[#f4ebd0] text-slate-900 p-6 rounded-lg shadow-xl border border-amber-900/30 relative transform rotate-1 hover:rotate-0 transition-transform">
+                        <div class="w-4 h-4 rounded-full bg-svGold mx-auto -mt-8 mb-3 shadow-md border border-yellow-700"></div>
+                        <div class="border-b border-slate-800 pb-2 mb-3 flex justify-between items-center font-typewriter text-xs">
+                            <span class="font-bold">LUTHORCORP LEAKS</span>
+                            <span>MAY 2006</span>
+                        </div>
+                        <h4 class="font-display text-xl font-bold uppercase mb-2">"PROYECTO 33.1 Y NIVEL 3"</h4>
+                        <p class="font-typewriter text-xs leading-relaxed text-slate-800">
+                            <strong>Expediente Secreto:</strong> Instalaciones subterráneas de Lex Luthor dedicadas a capturar, experimentar y militarizar a los afectados por meteoritos. Además, surgieron amenazas cósmicas como Brainiac, Zod, Doomsday y Darkseid.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. GUÍA DE TEMPORADAS INTERACTIVA (TEMPORADAS 1 A 10) -->
+    <section id="temporadas" class="py-20 bg-slate-950">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-svGold font-bold tracking-widest uppercase text-sm">217 Episodios de Evolución</span>
+                <h2 class="font-display text-4xl sm:text-5xl font-bold text-white mt-2 mb-4">Guía de Temporadas</h2>
+                <p class="text-slate-400">Selecciona una temporada para explorar su trama principal, villanos clave y momentos inolvidables.</p>
+            </div>
+
+            <!-- Botones de Pestañas (Temporadas 1 a 10) -->
+            <div id="season-tabs" class="grid grid-cols-5 sm:grid-cols-10 gap-2 mb-8">
+                <!-- Se generan dinámicamente con JS -->
+            </div>
+
+            <!-- Panel de Contenido de la Temporada Seleccionada -->
+            <div id="season-content" class="bg-gradient-to-br from-svBlue/80 to-slate-900 border border-svGold/30 rounded-2xl p-6 sm:p-10 shadow-2xl transition-all">
+                <!-- Contenido dinámico -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. TRIVIA / CURIOSIDADES -->
+    <section id="trivia" class="py-20 bg-gradient-to-b from-slate-950 to-svBlue/50 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-svCrimson font-bold tracking-widest uppercase text-sm">Detrás de Cámaras</span>
+                <h2 class="font-display text-4xl sm:text-5xl font-bold text-white mt-2 mb-4">Trivia y Curiosidades</h2>
+                <div class="w-24 h-1 bg-svGold mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Curiosidad 1 -->
+                <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 hover:border-svGold/50 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-svGold/10 text-svGold flex items-center justify-center text-xl mb-4">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <h3 class="font-display text-xl text-white mb-2">El Legado de Christopher Reeve</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        El icónico Superman cinematográfico participó como el <strong class="text-svGold">Dr. Virgil Swann</strong> en las temporadas 2 y 3, entregándole a Clark la llave octogonal y revelándole su verdadero nombre kryptoniano: Kal-El.
+                    </p>
+                </div>
+
+                <!-- Curiosidad 2 -->
+                <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 hover:border-svGold/50 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-svRed/10 text-svCrimson flex items-center justify-center text-xl mb-4">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h3 class="font-display text-xl text-white mb-2">El Código de Colores de Clark</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Aunque la regla era "sin mallas", el departamento de vestuario vistió a Tom Welling casi exclusivamente con <strong class="text-white">chaquetas rojas y camisetas azules</strong> (o viceversa) durante las primeras 8 temporadas como homenaje visual al traje clásico.
+                    </p>
+                </div>
+
+                <!-- Curiosidad 3 -->
+                <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 hover:border-svGold/50 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3 class="font-display text-xl text-white mb-2">Récord Guinness Televisivo</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Al finalizar en 2011 con 10 temporadas, <em class="text-white">Smallville</em> obtuvo el récord mundial como la serie de televisión de ciencia ficción norteamericana de emisión continua más larga de la historia en ese momento.
+                    </p>
+                </div>
+
+                <!-- Curiosidad 4 -->
+                <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 hover:border-svGold/50 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-kryptonite/10 text-kryptonite flex items-center justify-center text-xl mb-4">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3 class="font-display text-xl text-white mb-2">Kansas en Canadá</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Aunque la historia transcurre en las llanuras de Kansas, toda la serie fue filmada en <strong class="text-white">Vancouver y Cloverdale (Columbia Británica, Canadá)</strong>. La famosa granja Kent existe realmente y fue pintada de amarillo por la producción.
+                    </p>
+                </div>
+
+                <!-- Curiosidad 5 -->
+                <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 hover:border-svGold/50 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="font-display text-xl text-white mb-2">Precursora de la Liga de la Justicia</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Mucho antes del universo cinematográfico, Smallville introdujo versiones live-action de <strong class="text-white">Green Arrow, Flash (Bart Allen), Aquaman, Cyborg, Supergirl y la Sociedad de la Justicia de América</strong>.
+                    </p>
+                </div>
+
+                <!-- Curiosidad 6 -->
+                <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 hover:border-svGold/50 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <h3 class="font-display text-xl text-white mb-2">Audiciones Cruzadas</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        <strong class="text-white">Jensen Ackles</strong> (Jason Teague en la T4) fue el segundo finalista para interpretar a Clark Kent antes de ser elegido Tom Welling. Asimismo, Tom Welling rechazó dos veces el papel antes de aceptar el guion.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA TEMÁTICO: THE DAILY PLANET / THE TORCH -->
+    <footer class="bg-slate-950 border-t-4 border-svGold pt-14 pb-10 text-slate-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-slate-800">
+                <!-- Columna 1: The Torch -->
+                <div>
+                    <div class="flex items-center gap-2 text-white font-display text-2xl tracking-wider mb-3">
+                        <i class="fas fa-fire-alt text-svCrimson"></i>
+                        <span>THE TORCH</span>
+                    </div>
+                    <p class="font-typewriter text-xs text-slate-400 leading-relaxed">
+                        Periódico estudiantil de la Escuela Secundaria de Smallville. "La verdad iluminando las sombras de Kansas desde 1989."
+                    </p>
+                </div>
+
+                <!-- Columna 2: The Daily Planet -->
+                <div class="text-left md:text-center">
+                    <div class="inline-flex items-center gap-2 text-svGold font-cinematic font-bold text-2xl tracking-widest mb-3">
+                        <i class="fas fa-globe-americas"></i>
+                        <span>THE DAILY PLANET</span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Edición Especial Metrópolis • Redacción Sótano: Clark Kent & Lois Lane. El periódico más importante del mundo.
+                    </p>
+                </div>
+
+                <!-- Columna 3: Navegación Rápida -->
+                <div class="md:text-right">
+                    <h4 class="font-display text-white uppercase tracking-wider mb-3">Secciones del Archivo</h4>
+                    <ul class="space-y-1.5 text-sm">
+                        <li><a href="#inicio" class="hover:text-svGold transition-colors">Inicio ("Save Me")</a></li>
+                        <li><a href="#historia" class="hover:text-svGold transition-colors">Crónica 1989–2011</a></li>
+                        <li><a href="#personajes" class="hover:text-svGold transition-colors">Expedientes de Personajes</a></li>
+                        <li><a href="#muro-extrano" class="hover:text-kryptonite transition-colors">El Muro de lo Extraño</a></li>
+                        <li><a href="#temporadas" class="hover:text-svGold transition-colors">Guía de 10 Temporadas</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p>Página homenaje creada para fans de <span class="text-slate-300 font-semibold">Smallville (2001–2011)</span>. Personajes propiedad de DC Comics & Warner Bros.</p>
+                <p class="font-cinematic text-svGold tracking-widest uppercase">"Always Hold On To Smallville"</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT PARA INTERACTIVIDAD -->
+    <script>
+        // 1. Menú Móvil
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Cerrar menú móvil al hacer clic en un enlace
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Reproductor Interactivo Sintetizado para "Save Me" (Usando Web Audio API sin archivos externos)
+        const playThemeBtn = document.getElementById('play-theme-btn');
+        const playIcon = document.getElementById('play-icon');
+        const audioStatus = document.getElementById('audio-status');
+        const themeProgress = document.getElementById('theme-progress');
+        const lyricLine = document.getElementById('lyric-line');
+
+        let isPlaying = false;
+        let progressInterval = null;
+        let audioCtx = null;
+
+        const lyricsSequence = [
+            "\"Somebody saaaave me...\"",
+            "\"Let your warm hands break right through...\"",
+            "\"Somebody saaaave me...\"",
+            "\"I don't care how you do it, just stay, stay...\"",
+            "\"Come on, I've been waiting for you!\""
+        ];
+
+        function playSaveMeChords() {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                // Notas inspiradas en el icónico riff de guitarra de entrada de Remy Zero
+                const notes = [329.63, 392.00, 440.00, 493.88, 392.00, 329.63, 293.66, 329.63];
+                const now = audioCtx.currentTime;
+
+                notes.forEach((freq, index) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now + index * 0.45);
+
+                    gain.gain.setValueAtTime(0.001, now + index * 0.45);
+                    gain.gain.exponentialRampToValueAtTime(0.15, now + index * 0.45 + 0.05);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + index * 0.45 + 0.42);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc.start(now + index * 0.45);
+                    osc.stop(now + index * 0.45 + 0.44);
+                });
+            } catch (e) {
+                console.warn("AudioContext no disponible:", e);
+            }
+        }
+
+        playThemeBtn.addEventListener('click', () => {
+            if (!isPlaying) {
+                isPlaying = true;
+                playIcon.classList.replace('fa-play', 'fa-pause');
+                audioStatus.textContent = "Sonando";
+                audioStatus.classList.replace('text-slate-400', 'text-svGold');
+                playSaveMeChords();
+
+                let progress = 0;
+                let lyricIdx = 0;
+                lyricLine.textContent = lyricsSequence[0];
+
+                progressInterval = setInterval(() => {
+                    progress += 2.5;
+                    themeProgress.style.width = `${progress}%`;
+
+                    const nextLyric = Math.floor((progress / 100) * lyricsSequence.length);
+                    if (nextLyric < lyricsSequence.length && nextLyric !== lyricIdx) {
+                        lyricIdx = nextLyric;
+                        lyricLine.textContent = lyricsSequence[lyricIdx];
+                    }
+
+                    if (progress >= 100) {
+                        stopThemeSimulation();
+                    }
+                }, 100);
+            } else {
+                stopThemeSimulation();
+            }
+        });
+
+        function stopThemeSimulation() {
+            isPlaying = false;
+            clearInterval(progressInterval);
+            playIcon.classList.replace('fa-pause', 'fa-play');
+            audioStatus.textContent = "Listo";
+            audioStatus.classList.replace('text-svGold', 'text-slate-400');
+            themeProgress.style.width = '0%';
+            lyricLine.textContent = "\"Somebody saaaave me, let your warm hands break right through...\"";
+        }
+
+        // 3. Datos y Renderizado de Personajes Principales
+        const characters = [
+            {
+                name: "Clark Kent",
+                actor: "Tom Welling",
+                role: "El Futuro Hombre de Acero",
+                badgeColor: "bg-svRed text-white",
+                borderColor: "hover:border-svRed",
+                icon: "fa-bolt",
+                summary: "Un joven adoptado con habilidades sobrehumanas que lucha por encajar en Smallville mientras oculta su origen alienígena.",
+                evolution: "Evoluciona de un adolescente temeroso de sus poderes en la granja Kent a un líder compasivo en Metrópolis, aceptando finalmente su herencia kryptoniana y alzando el vuelo como Superman."
+            },
+            {
+                name: "Lex Luthor",
+                actor: "Michael Rosenbaum",
+                role: "El Heredero Caído",
+                badgeColor: "bg-purple-700 text-white",
+                borderColor: "hover:border-purple-500",
+                icon: "fa-chess-king",
+                summary: "Multimillonario brillante y complejo que llega a Smallville tras ser salvado por Clark en un accidente automovilístico.",
+                evolution: "Considerado uno de los mejores arcos de villano en TV: comienza buscando genuinamente la amistad y redención, pero su obsesión por los secretos de Clark y la crueldad de su padre lo convierten en el archienemigo definitivo."
+            },
+            {
+                name: "Lana Lang",
+                actor: "Kristin Kreuk",
+                role: "El Primer Amor",
+                badgeColor: "bg-pink-700 text-white",
+                borderColor: "hover:border-pink-500",
+                icon: "fa-heart",
+                summary: "La vecina de Clark que perdió a sus padres en la lluvia de meteoritos de 1989 y busca su propia identidad.",
+                evolution: "Pasa de ser la animadora idealizada de la secundaria a una mujer fuerte, experta en artes marciales y superviviente de manipulaciones, demostrando que su destino está ligado al sacrificio heroico."
+            },
+            {
+                name: "Chloe Sullivan",
+                actor: "Allison Mack",
+                role: "La Cronista y Watchtower",
+                badgeColor: "bg-kryptoniteDark text-kryptonite",
+                borderColor: "hover:border-kryptonite",
+                icon: "fa-search",
+                summary: "La mejor amiga de Clark y apasionada editora del periódico escolar The Torch, creadora del 'Muro de lo Extraño'.",
+                evolution: "De periodista adolescente curiosa se convierte en la confidente más leal de Clark tras descubrir su secreto, transformándose en 'Watchtower', la mente táctica detrás de la Liga de la Justicia."
+            },
+            {
+                name: "Lois Lane",
+                actor: "Erica Durance",
+                role: "La Periodista Intrépida",
+                badgeColor: "bg-blue-700 text-white",
+                borderColor: "hover:border-blue-400",
+                icon: "fa-newspaper",
+                summary: "Prima de Chloe que llega en la Temporada 4 con una personalidad arrolladora, sarcástica y sin miedo al peligro.",
+                evolution: "Pasa de ser una joven rebelde sin rumbo a la reportera estrella del Daily Planet, enamorándose tanto del heroico 'Mancha' como del torpe y noble Clark Kent, siendo su ancla emocional definitiva."
+            },
+            {
+                name: "Lionel Luthor",
+                actor: "John Glover",
+                role: "El Magnate Maquiavélico",
+                badgeColor: "bg-svGold text-slate-950",
+                borderColor: "hover:border-svGold",
+                icon: "fa-crown",
+                summary: "El despiadado fundador de LuthorCorp que moldea a su hijo Lex mediante el miedo, la traición y pruebas extremas.",
+                evolution: "Tras ser elegido como el 'Oráculo' físico de Jor-El, experimenta una sorprendente transformación moral, pasando de ser el mayor enemigo de los Kent a proteger el secreto de Clark hasta su último aliento."
+            }
+        ];
+
+        const charactersGrid = document.getElementById('characters-grid');
+        characters.forEach((char) => {
+            const card = document.createElement('div');
+            card.className = `group bg-slate-900/90 border border-slate-800 ${char.borderColor} rounded-2xl p-6 transition-all duration-300 hover:-translate-y-2 shadow-xl flex flex-col justify-between`;
+            card.innerHTML = `
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${char.badgeColor}">
+                            ${char.role}
+                        </span>
+                        <div class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-svGold group-hover:scale-110 transition-transform">
+                            <i class="fas ${char.icon}"></i>
+                        </div>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold text-white group-hover:text-svGold transition-colors">${char.name}</h3>
+                    <p class="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-4">Interpretado por ${char.actor}</p>
+                    <p class="text-sm text-slate-300 leading-relaxed mb-4">${char.summary}</p>
+                </div>
+                <div class="pt-4 border-t border-slate-800/80">
+                    <span class="text-xs font-bold uppercase tracking-wider text-svGold block mb-1">Evolución en la Serie:</span>
+                    <p class="text-xs text-slate-400 leading-relaxed">${char.evolution}</p>
+                </div>
+            `;
+            charactersGrid.appendChild(card);
+        });
+
+        // 4. Guía Interactiva de las 10 Temporadas
+        const seasonsData = [
+            {
+                num: 1,
+                year: "2001 – 2002",
+                title: "El Descubrimiento y los Afectados por Meteoritos",
+                episodes: 21,
+                highlight: "Clark salva a Lex Luthor en el puente Loeb; nacimiento de su amistad y descubrimiento de la nave espacial.",
+                description: "Clark comienza la secundaria en Smallville High lidiando con la aparición de nuevos poderes (visión de rayos X, visión calorífica) mientras detiene a habitantes mutados por la kryptonita verde y oculta su secreto a Lana Lang y Chloe Sullivan."
+            },
+            {
+                num: 2,
+                year: "2002 – 2003",
+                title: "El Origen de Kal-El y las Cuevas Kawatche",
+                episodes: 23,
+                highlight: "Aparición del Dr. Virgil Swann (Christopher Reeve), la kryptonita roja y el primer contacto con la voz de Jor-El.",
+                description: "Clark descubre las cuevas Kawatche con profecías sobre su destino y recibe el mensaje de su padre biológico, Jor-El, advirtiéndole que debe conquistar la Tierra, lo que provoca un profundo conflicto interno."
+            },
+            {
+                num: 3,
+                year: "2003 – 2004",
+                title: "Exilio en Metrópolis y el Pacto con Jor-El",
+                episodes: 22,
+                highlight: "Clark huye bajo el efecto de la kryptonita roja; Lionel Luthor descubre el poder curativo de la sangre de Clark.",
+                description: "La relación entre Lex y su padre Lionel alcanza un punto de guerra abierta. Chloe investiga a LuthorCorp y el final de temporada cierra con la explosión de la casa segura de Chloe y Clark siendo absorbido por las cuevas."
+            },
+            {
+                num: 4,
+                year: "2004 – 2005",
+                title: "Las Piedras del Conocimiento y Lois Lane",
+                episodes: 22,
+                highlight: "Llegada de Lois Lane, primera aparición de Bart Allen (Flash) y la segunda lluvia de meteoritos.",
+                description: "Clark busca tres antiguos cristales kryptonianos repartidos por el mundo antes que Lex Luthor y la familia Teague. Al unirlos en el Ártico, crea la majestuosa Fortaleza de la Soledad."
+            },
+            {
+                num: 5,
+                year: "2005 – 2006",
+                title: "La Fortaleza de la Soledad y Brainiac",
+                episodes: 22,
+                highlight: "Episodio 100 ('Reckoning'): la trágica muerte de Jonathan Kent; llegada de Brainiac y el General Zod.",
+                description: "Clark comienza la universidad y pierde temporalmente sus poderes, viviendo su romance con Lana hasta que una tragedia lo cambia todo. Brainiac manipula a Lex para convertirlo en el recipiente humano del General Zod."
+            },
+            {
+                num: 6,
+                year: "2006 – 2007",
+                title: "La Zona Fantasma y la Liga de la Justicia",
+                episodes: 22,
+                highlight: "Debut de Oliver Queen (Green Arrow), formación del primer equipo de superhéroes y boda de Lex y Lana.",
+                description: "Tras escapar de la Zona Fantasma, Clark debe capturar a peligrosos criminales alienígenas fugados, incluido el brutal Bizarro. Mientras tanto, la alianza entre Clark, Green Arrow, Impulse, Aquaman y Cyborg destruye las instalaciones 33.1 de Lex."
+            },
+            {
+                num: 7,
+                year: "2007 – 2008",
+                title: "Kara Zor-El (Supergirl) y el Secreto de Veritas",
+                episodes: 20,
+                highlight: "Llega Kara, la prima kryptoniana de Clark; Lex descubre el secreto de Clark en la Fortaleza de la Soledad.",
+                description: "Clark ayuda a su prima Kara a adaptarse a la Tierra mientras ambos enfrentan el regreso de Brainiac. Lex descubre la sociedad secreta 'Veritas' y confronta a Clark en el Ártico, provocando el colapso de la Fortaleza."
+            },
+            {
+                num: 8,
+                year: "2008 – 2009",
+                title: "El Daily Planet, 'The Blur' y Doomsday",
+                episodes: 22,
+                highlight: "Clark entra a trabajar al Daily Planet junto a Lois Lane y comienza a actuar como el vigilante 'La Mancha'.",
+                description: "Con Lex desaparecido, Tess Mercer toma el control de LuthorCorp. Clark asume su doble identidad heroica en las calles de Metrópolis mientras enfrenta a Davis Bloome, la encarnación humana de la bestia kryptoniana Doomsday."
+            },
+            {
+                num: 9,
+                year: "2009 – 2010",
+                title: "El Mayor Zod y la Sociedad de la Justicia",
+                episodes: 21,
+                highlight: "Clark viste el traje negro con el emblema plateado de la Casa de El; llegada de la JSA y romance con Lois.",
+                description: "Un ejército de soldados kryptonianos liderados por el joven Mayor Zod aparece en la Tierra sin poderes. Clark debe guiarlos hacia la paz mientras protege a Lois, quien comienza a investigar al misterioso héroe que la llama por teléfono."
+            },
+            {
+                num: 10,
+                year: "2010 – 2011",
+                title: "El Ascenso de Superman",
+                episodes: 22,
+                highlight: "Gran Final ('Finale'): regreso de Lex Luthor, derrota de Darkseid y Clark vistiendo el traje clásico de Superman.",
+                description: "En la temporada final, la oscuridad de Darkseid amenaza con corromper la Tierra. Clark supera sus últimas dudas, se compromete con Lois Lane, acepta su destino ante Jor-El y salva al mundo alzando el vuelo como Superman."
+            }
+        ];
+
+        const seasonTabsContainer = document.getElementById('season-tabs');
+        const seasonContentContainer = document.getElementById('season-content');
+
+        function renderSeason(seasonIndex) {
+            const s = seasonsData[seasonIndex];
+
+            // Actualizar estilos de pestañas
+            Array.from(seasonTabsContainer.children).forEach((btn, idx) => {
+                if (idx === seasonIndex) {
+                    btn.className = "py-3 px-2 rounded-xl font-display font-bold text-sm sm:text-base bg-svGold text-slate-950 shadow-lg shadow-svGold/30 scale-105 transition-all";
+                } else {
+                    btn.className = "py-3 px-2 rounded-xl font-display font-bold text-sm sm:text-base bg-slate-900 text-slate-300 border border-slate-800 hover:border-svGold/50 hover:text-white transition-all";
+                }
+            });
+
+            // Renderizar contenido
+            seasonContentContainer.innerHTML = `
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-700/70 pb-6 mb-6">
+                    <div>
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="px-3 py-1 rounded-full bg-svRed text-white text-xs font-bold uppercase tracking-wider">Temporada ${s.num}</span>
+                            <span class="text-sm font-semibold text-svGold">${s.year}</span>
+                            <span class="text-xs text-slate-400">• ${s.episodes} Episodios</span>
+                        </div>
+                        <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">${s.title}</h3>
+                    </div>
+                    <div class="flex items-center gap-2 text-svGold font-cinematic text-sm font-bold">
+                        <i class="fas fa-star"></i>
+                        <span>ARCHIVO S${s.num < 10 ? '0' + s.num : s.num}</span>
+                    </div>
+                </div>
+                <p class="text-slate-200 text-base sm:text-lg leading-relaxed mb-6">${s.description}</p>
+                <div class="bg-slate-950/70 border-l-4 border-svGold p-4 sm:p-5 rounded-r-xl">
+                    <span class="text-xs font-bold uppercase tracking-wider text-svGold block mb-1">Evento Clave de la Temporada:</span>
+                    <p class="text-sm sm:text-base text-slate-300">${s.highlight}</p>
+                </div>
+            `;
+        }
+
+        // Crear botones de temporada 1 a 10
+        seasonsData.forEach((season, idx) => {
+            const btn = document.createElement('button');
+            btn.textContent = `T${season.num}`;
+            btn.setAttribute('aria-label', `Ver Temporada ${season.num}`);
+            btn.addEventListener('click', () => renderSeason(idx));
+            seasonTabsContainer.appendChild(btn);
+        });
+
+        // Inicializar con la Temporada 1
+        renderSeason(0);
+    </script>
+</body>
+</html>
